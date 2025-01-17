@@ -1,0 +1,1 @@
+Game elements consist of detailed character customization. This includes skin and hair, clothing, and accessories such as mobility aids and trinkets. Some outfits have multiple pieces that can be mix-and-matched for better personalization.
