@@ -1,1 +1,10 @@
-Game elements consist of detailed character customization. This includes skin and hair, clothing, and accessories such as mobility aids and trinkets. Some outfits have multiple pieces that can be mix-and-matched for better personalization.
+Game elements consist of detailed character customization.  
+Sprites are replicated in 4bit, 8bit, and 16bit styles.  
+Elements of customization include:  
+* body  
+* shirt  
+* pants  
+* shoes  
+* accessories  
+* multi-part outfits  
+
