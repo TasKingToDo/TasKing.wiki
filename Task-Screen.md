@@ -1,4 +1,4 @@
-This screen is the bottom half of the main home screen and consists of all tasks that the user will have made for the day. 
+This screen is the bottom half of the main [home screen]() and consists of all tasks that the user will have made for the day. The rest of this page can be revealed after you slide our bar up covering the top half of the [shop screen]().
 
 It uses a library made by lohenyumnam called react-native-truncated-text-view
 
