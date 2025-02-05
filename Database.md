@@ -4,6 +4,6 @@ Firebase makes authentication, storage, and functionality of standard databases 
 
 The database also allows the usage of functions in various languages like Python, Node.js, Go, and Java. Most of which we are very experienced with, aiding in our development process. 
 
-In our [Data Storage](https://github.com/ZB103/TasKing/wiki/Firestore-Collections) page we will discuss how we've used Firebase to aid in our development process. 
+In our [Data Storage](https://github.com/ZB103/TasKing/wiki/Firestore-Data-Storage) page we will discuss how we've used Firebase to aid in our development process. 
 
 In our [Data Functions](https://github.com/ZB103/TasKing/wiki/Data-Functions) we will discuss the various functions implemented into our firebase.
