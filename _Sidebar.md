@@ -8,7 +8,7 @@
 ### * [TaskScreen](https://github.com/ZB103/TasKing/wiki/Task-Screen)
 ### * [FriendsScreen]()
 ### * [StatisticsScreen]()
-### * [SettingsScreen]()
+### * [SettingsScreen](https://github.com/ZB103/TasKing/wiki/SettingsScr)
 
 # **Config**
 ### * [customMenu]()
