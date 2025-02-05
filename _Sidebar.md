@@ -4,6 +4,8 @@
 # **Screens**
 * [OpeningScreen]()
 * [HomeScreen](https://github.com/ZB103/TasKing/wiki/Home-Screen)
+* [ShopScreen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)
+* [TaskScreen]()
 * [FriendsScreen]()
 * [StatisticsScreen]()
 * [SettingsScreen]()
