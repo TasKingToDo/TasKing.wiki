@@ -1,1 +1,1 @@
-a
+This file just consists of colors that we use constantly such as black, white, grey, our primary and secondary colors and accept/decline colors
