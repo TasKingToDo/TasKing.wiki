@@ -7,7 +7,7 @@
 ### * [ShopScreen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)
 ### * [TaskScreen](https://github.com/ZB103/TasKing/wiki/Task-Screen)
 ### * [FriendsScreen]()
-### * [StatisticsScreen]()
+### * [StatisticsScreen](https://github.com/ZB103/TasKing/wiki/StatisticsScreen)
 ### * [SettingsScreen](https://github.com/ZB103/TasKing/wiki/SettingsScreen)
 
 # **Config**
