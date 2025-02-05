@@ -1,0 +1,1 @@
+Here the user can click on a button to upgrade their resolution of their character starting at 4-bit going all the way to 16-bit
