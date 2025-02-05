@@ -12,7 +12,7 @@
 
 # **Config**
 ### * [customMenu]()
-### * [colors]()
+### * [colors](https://github.com/ZB103/TasKing/wiki/colors)
 ### * [SettingsContext]()
 
 # **Assests**
