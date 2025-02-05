@@ -1,1 +1,1 @@
-a
+Saves the user's current settings and uploads them to async storage. Currently does not tie settings to an account, only to an app instance.
