@@ -1,7 +1,7 @@
 # **Wiki**
 ### * [Home](https://github.com/ZB103/TasKing/wiki)
 
-# **Screens**
+## **Screens**
 ### * [OpeningScreen](https://github.com/ZB103/TasKing/wiki/OpeningScreen)
 ### * [HomeScreen](https://github.com/ZB103/TasKing/wiki/Home-Screen)
 ### * [ShopScreen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)
@@ -10,11 +10,11 @@
 ### * [StatisticsScreen](https://github.com/ZB103/TasKing/wiki/StatisticsScreen)
 ### * [SettingsScreen](https://github.com/ZB103/TasKing/wiki/SettingsScreen)
 
-# **Config**
+## **Config**
 ### * [customMenu](https://github.com/ZB103/TasKing/wiki/customMenu)
 ### * [colors](https://github.com/ZB103/TasKing/wiki/colors)
 ### * [SettingsContext](https://github.com/ZB103/TasKing/wiki/SettingsContext)
 
-# **Assets**
+## **Assets**
 ### * [Sprite Design](https://github.com/ZB103/TasKing/wiki/Sprite-Design)
 
