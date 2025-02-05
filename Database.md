@@ -6,4 +6,4 @@ The database also allows the usage of functions in various languages like Python
 
 In our [Data Storage](https://github.com/ZB103/TasKing/wiki/Firestore-Collections) page we will discuss how we've used Firebase to aid in our development process. 
 
-Our various useful functions for the database will be discussed in our [Data Functions](https://github.com/ZB103/TasKing/wiki/Data-Functions) page
+In our [Data Functions](https://github.com/ZB103/TasKing/wiki/Data-Functions) we will discuss the various functions implemented into our firebase.
