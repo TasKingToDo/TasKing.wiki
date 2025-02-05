@@ -1,1 +1,1 @@
-a
+On this screen, the user can view all the statistics about their account since creation.
