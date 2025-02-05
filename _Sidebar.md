@@ -20,5 +20,5 @@
 
 ## **Database**
 ### * [Firebase](https://github.com/ZB103/TasKing/wiki/Database)
-### * [Data Storage](https://github.com/ZB103/TasKing/wiki/Firestore-Collections)
+### * [Data Storage](https://github.com/ZB103/TasKing/wiki/Firestore-Data-Storage)
 ### * [Data Functions](https://github.com/ZB103/TasKing/wiki/Data-Functions)
