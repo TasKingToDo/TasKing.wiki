@@ -1,1 +1,1 @@
-a
+On this screen the user can add friends and click on their friends to view their characters that they have designed
