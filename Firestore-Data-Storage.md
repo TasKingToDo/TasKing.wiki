@@ -1,4 +1,5 @@
-We have several collections that will be used to storage various documents and data fields in our firestore. 
+We have several collections that will be used to storage various documents and data fields in our firestore.  
+*collections and fields are subject to change as development progresses*
 
 ### Items: 
 * bitValue: number value of 4, 8, and 16 to store the resolution of the item in an easily accessible manner.  
