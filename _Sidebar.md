@@ -15,6 +15,6 @@
 ### * [colors](https://github.com/ZB103/TasKing/wiki/colors)
 ### * [SettingsContext](https://github.com/ZB103/TasKing/wiki/SettingsConte)
 
-# **Assests**
+# **Assets**
 ### * [Sprite Design](https://github.com/ZB103/TasKing/wiki/Sprite-Design)
 
