@@ -11,7 +11,7 @@
 ### * [SettingsScreen](https://github.com/ZB103/TasKing/wiki/SettingsScreen)
 
 # **Config**
-### * [customMenu]()
+### * [customMenu](https://github.com/ZB103/TasKing/wiki/customMenu)
 ### * [colors](https://github.com/ZB103/TasKing/wiki/colors)
 ### * [SettingsContext]()
 
