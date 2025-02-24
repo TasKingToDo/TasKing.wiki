@@ -15,7 +15,13 @@ The Home Screen is the first screen users see after logging in. It consists of:
 | **Middle Bar**      | A draggable divider that expands/collapses the top and bottom halves.                                                   |
 | **Navigation Bar**  | Contains buttons leading to **Settings**, **Friends**, **Stats**, **Resolution Upgrade**, and a **Create Task** button. |
 | **XP Progress Bar** | Displays the user’s current XP and level.                                                                               |
-
+### **How it Works**
+1. Users can drag the middle bar:
+   * Upward → Expands the Task Screen.
+   * Downward → Expands the Shop Screen.
+   * Center position → Both screens are partially visible.
+2. The Navbar remains visible unless the Shop Screen is fully expanded.
+3. Users gain XP, which updates dynamically in the progress bar.
 ***
 
 ## **Features and Functionality**
