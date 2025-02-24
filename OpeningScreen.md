@@ -45,3 +45,5 @@ The screen features a **toggle-based system** where:
  * Clicking **Forgot Password?** takes users to a password reset screen
 
 ### Code Breakdown
+## State Variables
+## Event Handlers
