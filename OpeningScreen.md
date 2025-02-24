@@ -19,3 +19,10 @@ The screen features a **toggle-based system** where:
 | **Password Input**              | Field for entering the password.                       |
 | **Confirm Signup/Login Button** | Confirms user authentication.                          |
 | **Forgot Password Link** | Navigates to the password reset screen.                       |
+
+### Functionality
+1 **Sign-Up Process**
+* Clicking **Sign Up** expands the sign-up form
+* Users enter:
+  * **Email**
+  * **Password**
