@@ -85,3 +85,10 @@ This function logs the user in with Firebase authentication
 | Clicking **Confirm Login**      | Proceeds with Firebase login,                          |
 | Clicking **Confirm Sign Up**    | Creates a new account in Firebase                      |
 | Clicking **Forgot Password**    | Navigates to the **Forgot Password** screen.           |
+
+
+## ** Potential Future Improvements**
+✅ Add **validation** for empty fields.
+✅ Implement a **loading state** during authentication.
+✅ Improve **error handling** for better user feedback.
+✅ Enhance **UI with animations** for smoother transitions.
