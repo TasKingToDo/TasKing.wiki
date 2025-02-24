@@ -41,7 +41,7 @@ The screen features a **toggle-based system** where:
    * **Password**
  * Pressing **Confirm Login**:
    * Authentication via Firebase.
-   * If successful, the user is redirected.
+   * If successful, the user is [redirected](https://github.com/ZB103/TasKing/wiki/Home-Screen).
 
 3. **Forgot Password**
  * Clicking **Forgot Password?** takes users to a password reset screen
