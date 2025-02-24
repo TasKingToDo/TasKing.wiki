@@ -34,7 +34,8 @@ def get_gemini_response(prompt):
     except Exception as e:
         return f"An error occurred: {e}"
 ```
-### Function used to push the AI response to the firestore database, under the collection named 'chat_logs' and a random document id, with the fields ai_response and user_input. Contains a debug statement for printing the document's ID.
+### Function used to push the AI response to the firestore database. 
+Send to the database under the collection named 'chat_logs' and a random document id, with the fields ai_response and user_input. Contains a debug statement for printing the document's ID.
 ```python
 def push_to_firestore(user_input, ai_response):
     """Pushes user input and AI response to Firestore."""
@@ -46,7 +47,8 @@ def push_to_firestore(user_input, ai_response):
     if DEBUG:
         print(f"Data pushed to Firestore: {doc_ref.id}")
 ```
-### Main function (and cmdline prompt) calls the previous functions to prompts the user to give the AI a question/prompt, and send that prompt to the database.
+### Main function (and cmdline prompt). 
+calls the previous functions to prompts the user to give the AI a question/prompt, and send that prompt to the database.
 ```python
 def main():
     """Gets user input, sends it to Gemini, and pushes to Firestore."""
