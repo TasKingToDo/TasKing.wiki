@@ -8,6 +8,7 @@ The screen features a **toggle-based system** where:
 * Selecting **Login** hides the **Sign Up** button.
 * The **[Forgot Password](https://github.com/ZB103/TasKing/wiki/ForgotPasswordScreen)** link navigates the user to a password reset screen.
 
+***
 
 ## UI Elements
 | **Element**                     | **Description**                                        |
@@ -20,6 +21,7 @@ The screen features a **toggle-based system** where:
 | **Confirm Signup/Login Button** | Confirms user authentication.                          |
 | **Forgot Password Link** | Navigates to the password reset screen.                       |
 
+***
 
 ## Functionality
 1. **Sign-Up Process**
@@ -43,6 +45,8 @@ The screen features a **toggle-based system** where:
 
 3. **Forgot Password**
  * Clicking **Forgot Password?** takes users to a password reset screen
+
+***
 
 ## Code Breakdown
 ### State Variables
@@ -76,6 +80,7 @@ const signIn = async () => {
 ```
 This function logs the user in with Firebase authentication
 
+***
 
 ## Navigation
 | **Action**                      | **Destination**                                        |
@@ -86,6 +91,7 @@ This function logs the user in with Firebase authentication
 | Clicking **Confirm Sign Up**    | Creates a new account in Firebase                      |
 | Clicking **Forgot Password**    | Navigates to the **Forgot Password** screen.           |
 
+***
 
 ## **Potential Future Improvements**
 * Add **validation** for empty fields.
