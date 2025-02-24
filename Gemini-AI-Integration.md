@@ -48,7 +48,7 @@ def push_to_firestore(user_input, ai_response):
         print(f"Data pushed to Firestore: {doc_ref.id}")
 ```
 ### Main function (and cmdline prompt). 
-calls the previous functions to prompts the user to give the AI a question/prompt, and send that prompt to the database.
+Calls the previous functions to prompts the user to give the AI a question/prompt, and send that prompt to the database.
 ```python
 def main():
     """Gets user input, sends it to Gemini, and pushes to Firestore."""
