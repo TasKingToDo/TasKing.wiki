@@ -7,6 +7,8 @@ The **Forgot Password Screen** allows users to reset their password by entering 
 4, User receives an email and follows the link to reset their password.
 
 
+***
+
 ## UI Elements
 | **Element**           | **Description**                                  |
 |-----------------------|--------------------------------------------------|
