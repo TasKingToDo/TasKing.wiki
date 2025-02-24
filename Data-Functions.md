@@ -1,25 +1,10 @@
 Here are some various functions we will use to assist in queries and other important calls to and from the database for the application.\
 *Functions are subject to change as development work progresses*
 
-### User Functions: 
-* getUsername: Accepts the user's ID; returns the user's common username.
-* getEmail: Accepts user's ID or username; returns their email
-* getItems: Accepts user's ID or username; returns the array for the user's owned items list
-* getLevel: Accepts user's ID or username; returns the user's current level.
-* getXp: Accepts user's ID or username; returns the user's current xp value.
-* getPfp: Accepts user's ID or username; returns the directory to the user's current pfp.
-* getFriends: Accepts user's ID or username; returns the array for the user's friends list.
+### Get Function
+- get_field_value(collection_name, doc_id, field_name): returns the value(s) of a field when supplied with the collection name, document ID, and field. 
 
-### Task Functions: 
-* getSubtaskOf: Accepts the task's ID; returns the value of it's subtask(s)
-* getTaskName: Accepts the task's ID; returns its common name. 
-* getValue: Accepts the task's ID; returns its current value for completion.
+### Set Function
+- update_field(collection_name, doc_id, field_name, new_value): Changes the firestore database value when given the collection name, document ID, field, and the value to change. Will return an error if data types do not match what is allowed for that field on the database.
 
-### Shop/Item Functions: 
-* getBitValue: Accepts the item's ID; returns the bit/resolution value for the item/image
-* getCost: Accepts the item's ID; returns the item's current cost value number. 
-* getImageUrl: Accepts the item's ID; returns the directory value to the item's image in the cloud database.
-* getItemName: Accepts the item's ID; returns the item's common name
-
-
-*Set functions and others will be added later and as needed.* 
+* data functions have been consolidated into two umbrella functions rather than one for each field.* 
