@@ -87,7 +87,7 @@ This function logs the user in with Firebase authentication
 | Clicking **Forgot Password**    | Navigates to the **Forgot Password** screen.           |
 
 
-## ** Potential Future Improvements**
+## **Potential Future Improvements**
 * Add **validation** for empty fields.
 * Implement a **loading state** during authentication.
 * Improve **error handling** for better user feedback.
