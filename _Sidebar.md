@@ -22,5 +22,6 @@
 
 ## **Database**
 ### * [Firebase](https://github.com/ZB103/TasKing/wiki/Database)
+### * [Gemini AI](https://github.com/ZB103/TasKing/wiki/Gemini-AI-Integration)
 ### * [Data Storage](https://github.com/ZB103/TasKing/wiki/Firestore-Data-Storage)
 ### * [Data Functions](https://github.com/ZB103/TasKing/wiki/Data-Functions)
