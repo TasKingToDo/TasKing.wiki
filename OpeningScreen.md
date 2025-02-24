@@ -46,8 +46,8 @@ The screen features a **toggle-based system** where:
 
 ## Code Breakdown
 ### State Variables
-* `showLogin` - Determines if the login form is visible.
-* `showSignUp` - Determines if the sign-up form is visible.
+* ```showLogin``` - Determines if the login form is visible.
+* ```showSignUp``` - Determines if the sign-up form is visible.
 * `email`, `password`, `username` - Stores user input.
 
 ### Event Handlers
