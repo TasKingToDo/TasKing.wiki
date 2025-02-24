@@ -4,16 +4,16 @@ Below is the code that is used to prompt the Gemini AI from command line and ret
 3. the required Python libraries firebase-admin and google-generativeai (can be installed using `pip install firebase-admin google-generativeai`)
 
 ### Import statments and debug value:
-`
+```python
 import google.generativeai as genai
 import firebase_admin
 from firebase_admin import credentials
 from firebase_admin import firestore
 
 DEBUG = False
-`
+```
 ### Set up the firebase for the code, and Gemini AI:
-`
+```python
 # Firebase setup (Firestore)
 cred = credentials.Certificate("PATH TO CREDENTIAL JSON")
 firebase_admin.initialize_app(cred) #No database url needed for firestore.
@@ -23,9 +23,9 @@ db = firestore.client()
 # transport rest to get rid of big scary error
 genai.configure(api_key="API_KEY_HERE", transport='rest') 
 model = genai.GenerativeModel('gemini-pro')
-`
+```
 ### Function to prompt gemini for a response.
-`
+```python
 def get_gemini_response(prompt):
     """Sends a prompt to Gemini and returns the response."""
     try:
@@ -33,9 +33,9 @@ def get_gemini_response(prompt):
         return response.text
     except Exception as e:
         return f"An error occurred: {e}"
-`
+```
 ### Function used to push the AI response to the firestore database, under the collection named 'chat_logs' and a random document id, with the fields ai_response and user_input. Contains a debug statement for printing the document's ID.
-`
+```python
 def push_to_firestore(user_input, ai_response):
     """Pushes user input and AI response to Firestore."""
     doc_ref = db.collection('chat_logs').document() # creates doc with random ID 
@@ -45,9 +45,9 @@ def push_to_firestore(user_input, ai_response):
     })
     if DEBUG:
         print(f"Data pushed to Firestore: {doc_ref.id}")
-`
+```
 ### Main function (and cmdline prompt) calls the previous functions to prompts the user to give the AI a question/prompt, and send that prompt to the database.
-`
+```python
 def main():
     """Gets user input, sends it to Gemini, and pushes to Firestore."""
     while True:
@@ -63,4 +63,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-`
+```
