@@ -9,7 +9,7 @@ The screen features a **toggle-based system** where:
 * The **[Forgot Password](https://github.com/ZB103/TasKing/wiki/ForgotPasswordScreen)** link navigates the user to a password reset screen.
 
 
-### UI Elements
+## UI Elements
 | **Element**                     | **Description**                                        |
 |---------------------------------|--------------------------------------------------------|
 | **Logo**                        | Displays the app logo at the top.                      |
@@ -21,7 +21,7 @@ The screen features a **toggle-based system** where:
 | **Forgot Password Link** | Navigates to the password reset screen.                       |
 
 
-### Functionality
+## Functionality
 1. **Sign-Up Process**
 * Clicking **Sign Up** expands the sign-up form.
 * Users enter:
@@ -44,6 +44,6 @@ The screen features a **toggle-based system** where:
 3. **Forgot Password**
  * Clicking **Forgot Password?** takes users to a password reset screen
 
-### Code Breakdown
-## State Variables
-## Event Handlers
+## Code Breakdown
+### State Variables
+### Event Handlers
