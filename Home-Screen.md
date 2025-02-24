@@ -1,7 +1,7 @@
 ## **Home Screen**
 The Home Screen is the first screen users see after logging in. It consists of:
 * **Top half**: Displays the **[Shop Screen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)**.
-* **Bottom half**: Displays the **[Task Screen]()**.
+* **Bottom half**: Displays the **[Task Screen](https://github.com/ZB103/TasKing/wiki/Task-Screen)**.
 * **Navigation Bar (Navbar)**: Contains links to other screens and displays the user’s **level** and **progress bar**.
 * **Middle Bar**: A draggable bar that expands/collapses the top and bottom halves.
 
@@ -43,7 +43,7 @@ const gesture = Gesture.Pan()
     });
 ```
 * Determines how much the user drags the bar.
-* Expands/collapses **[Shop Screen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)** and **[Task Screen]()** accordingly.
+* Expands/collapses **[Shop Screen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)** and **[Task Screen](https://github.com/ZB103/TasKing/wiki/Task-Screen)** accordingly.
 
 ### **XP & Level Progression**
 The XP system calculates user levels dynamically.
