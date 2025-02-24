@@ -6,7 +6,6 @@ The **Forgot Password Screen** allows users to reset their password by entering 
 3. If valid, Firebase sends a **password reset email**.
 4, User receives an email and follows the link to reset their password.
 
-
 ***
 
 ## UI Elements
@@ -16,6 +15,7 @@ The **Forgot Password Screen** allows users to reset their password by entering 
 | **Email Input Field** | Allows the user to enter their registered email. |
 | **Confirm Button**    | Sends a password reset email via Firebase.       |
 
+***
 
 ## Code Breakdown
 ### State Variables
@@ -24,6 +24,8 @@ The component uses React state to manage user input
 const [email, setEmail] = useState('');
 ```
 * `email` -> Stores the email address input.
+
+***
 
 ## Password Reset Function
 The function that handles the password reset request:
@@ -47,6 +49,7 @@ const resetPassword = async () => {
 * Calls Firebase's `sendPasswordResetEmail(email)`.
 * Shows a **success message** and navigates back to the Login Screen.
 
+***
 
 ## **Input Handling**
 The email input field updates state when the user types:
@@ -59,6 +62,7 @@ The email input field updates state when the user types:
 />
 ```
 
+***
 
 ## **Navigation**
 | **Action**                                     | **Destination**                 |
@@ -67,6 +71,7 @@ The email input field updates state when the user types:
 | **Reset email received**                       | User follows link in email.     |
 | **Password successfully reset**                | User logs in with new password. |
 
+***
 
 ## **Potential Future Improvements**
 * Add loading state while sending the reset email.
