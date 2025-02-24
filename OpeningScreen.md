@@ -46,8 +46,32 @@ The screen features a **toggle-based system** where:
 
 ## Code Breakdown
 ### State Variables
+* `showLogin` - Determines if the login form is visible.
+* `showSignUp` - Determines if the sign-up form is visible.
+* `email`, `password`, `username` - Stores user input.
+
 ### Event Handlers
+`const toggleLogin = () => {
+    setShowLogin(!showLogin);
+    if (showSignUp) setShowSignUp(false);
+};
+const toggleSignup = () => {
+    setShowSignUp(!showSignUp);
+    if (showLogin) setShowLogin(false);
+};`
+These functions toggle the **login** and **signup** forms
+
 ### Firebase Authentication
+`const signIn = async () => {
+    try {
+        const response = await signInWithEmailAndPassword(auth, email, password);
+        console.log(response);
+    } catch (error) {
+        alert('Sign-in failed: ' + error.message);
+    }
+};`
+This function logs the user in with Firebase authentication
+
 
 ## Navigation
 | **Action**                      | **Destination**                                        |
