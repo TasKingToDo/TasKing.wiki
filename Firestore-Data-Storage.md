@@ -19,4 +19,5 @@ We have several collections that will be used to storage various documents and d
 * ownedItems -> Items: Array field holding a list of the user's owned items as their common name
 * pfp: reference field directing to the Cloud Storage where the user's profile picture is held (will use the head of the user's 4 bit avatar)
 * username: string field of the user's username, how they can be found by other users
-* xp: number field holding the user's current xp before their level is incremented. 
+* xp: number field holding the user's current xp before their level is incremented.
+* balance: number field holding the user's current balance
