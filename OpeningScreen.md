@@ -47,3 +47,13 @@ The screen features a **toggle-based system** where:
 ## Code Breakdown
 ### State Variables
 ### Event Handlers
+### Firebase Authentication
+
+## Navigation
+| **Action**                      | **Destination**                                        |
+|---------------------------------|--------------------------------------------------------|
+| Clicking **Login**              | Expands the Login form.                                |
+| Clicking **Signup**             | Expands the Signup form.                               |
+| Clicking **Confirm Login**      | Proceeds with Firebase login,                          |
+| Clicking **Confirm Sign Up**    | Creates a new account in Firebase                      |
+| Clicking **Forgot Password**    | Navigates to the **Forgot Password** screen.           |
