@@ -8,16 +8,23 @@ We have several collections that will be used to storage various documents and d
 * itemName: string field for holding the common name of the item (i.e. cowboy hat, baseball cap, purple pants, etc.) 
 
 ### Tasks:
-* subtaskOf: String field holding the name of another document so we can query and display what Task this may be a subtask of, empty if not a subtask.
-* taskName: String field for common name of task, (i.e. Do the dishes, Make your bed, etc.) 
-* value: Number field holding the coin reward value for the given task's completion. 
+* balance: Number field holding the coin reward value for the given task's completion.
+* completed: Boolean field holding true or false if a task is completed.
+* createdAt: Date field holding when the task was created for sorting purposes.
+* date: String field holding the inputted date, by the user, that they want to complete said task.
+* difficulty: String field holding the difficulty the user thinks the task is for them.
+* name: String field for common name of task, (i.e. Do the dishes, Make your bed, etc.).
+* repeat: String fielding holding how many times a task will repeat.
+* time: String field holding the inputted time, by the user, that they want to complete said task.
+* userId: String field holding the id of the user who created the task.
+* xp: Number field holding the coin reward value for the given task's completion.
 
 ### Users: 
-* email: string field holding the value of the user's email from authentication
-* friends -> friend: an array field holding a string list of each user's friend's username.
-* level: number field, holds the user's level 
-* ownedItems -> Items: Array field holding a list of the user's owned items as their common name
-* pfp: reference field directing to the Cloud Storage where the user's profile picture is held (will use the head of the user's 4 bit avatar)
-* username: string field of the user's username, how they can be found by other users
-* xp: number field holding the user's current xp before their level is incremented.
-* balance: number field holding the user's current balance
+* email: String field holding the value of the user's email from authentication.
+* friends -> friend: An array field holding a string list of each user's friend's username.
+* level: Number field, holds the user's level.
+* ownedItems -> Items: Array field holding a list of the user's owned items as their common name.
+* pfp: Reference field directing to the Cloud Storage where the user's profile picture is held (will use the head of the user's 4 bit avatar).
+* username: String field of the user's username, how they can be found by other users.
+* xp: Number field holding the user's current xp before their level is incremented.
+* balance: Number field holding the user's current balance.
