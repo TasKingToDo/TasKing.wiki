@@ -1,4 +1,21 @@
-This screen is the screen you are greeted with upon opening the app. Users here can either login, sign up, or hit forgot password.
+The **Opening Screen** is the first screen a user sees when they open the app. Users can: 
+* Log in
+* Sign up
+* Reset their password
 
-The Sign Up and Login buttons can be toggled to turn the other off or turn both off. Forgot password is clickable and will take you to the [forgot password screen](https://github.com/ZB103/TasKing/wiki/ForgotPasswordScreen).
+The screen features a **toggle-based system** where: 
+* Selecting **Sign Up** hides the **Login** button
+* Selecting **Login** hides the **Sign Up** button
+* The **[Forgot Password](https://github.com/ZB103/TasKing/wiki/ForgotPasswordScreen)** link navigates the user to a password reset screen.
 
+### UI Elements
+
+| **Element**                     | **Description**                                        |
+|---------------------------------|--------------------------------------------------------|
+| **Logo**                        | Displays the app logo at the top.                      |
+| **Signup Button**               | Toggles the sign-up form.                              |
+| **Login Button**                | Toggles the login form.                                |
+| **Email Input**                 | Field for entering the email address.                  |
+| **Password Input**              | Field for entering the password.                       |
+| **Confirm Signup/Login Button** | Confirms user authentication.                          |
+| **Forgot Password Link** | Navigates to the password reset screen.                       |
