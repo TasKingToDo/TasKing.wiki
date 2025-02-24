@@ -1,5 +1,5 @@
 ## **Home Screen**
-The **Task Screen** is the bottom half of the **Home Screen** and displays all the user’s tasks for the day.
+The **Task Screen** is the bottom half of the **[Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen)** and displays all the user’s tasks for the day.
 Users can view, complete, delete, or sort tasks.
 * **The Task Screen remains hidden until the middle bar is dragged up, covering the Shop Screen.**
 
