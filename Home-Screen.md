@@ -1,7 +1,7 @@
 ## **Home Screen**
 The Home Screen is the first screen users see after logging in. It consists of:
-* **Top half**: Displays the **Shop Screen**.
-* **Bottom half**: Displays the **Task Screen**.
+* **Top half**: Displays the **[Shop Screen]()**.
+* **Bottom half**: Displays the **[Task Screen]()**.
 * **Navigation Bar (Navbar)**: Contains links to other screens and displays the user’s **level** and **progress bar**.
 * **Middle Bar**: A draggable bar that expands/collapses the top and bottom halves.
 
