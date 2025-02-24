@@ -1,7 +1,7 @@
 Below is the code that is used to prompt the Gemini AI from command line and return the user's prompt and the ai response to the database. in order for this script to work you will need: 
 1. an Admin Key to a firebase database (which can be found in Project Overview -> Settings -> Service accounts -> Firebase Admin SDK).
 2. a Google AI API key. (which can be found [here](https://aistudio.google.com/apikey)).
-3. the required Python libraries firebase-admin and google-generativeai 
+3. the required Python libraries firebase-admin and google-generativeai \
 (can be installed using `pip install firebase-admin google-generativeai`)
 
 ### Import statments and debug value:
