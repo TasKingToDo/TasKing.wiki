@@ -6,4 +6,6 @@ The database also allows the usage of functions in various languages like Python
 
 In our [Data Storage](https://github.com/ZB103/TasKing/wiki/Firestore-Data-Storage) page we will discuss how we've used Firebase to aid in our development process. 
 
+In the [Gemini AI](https://github.com/ZB103/TasKing/wiki/Gemini-AI-Integration) page we will discuss how we've used Python and Gemini for prompts and sending responses to the firebase for later use in task/subtask creation at the user's request. 
+
 In our [Data Functions](https://github.com/ZB103/TasKing/wiki/Data-Functions) we will discuss the various functions implemented into our firebase.
