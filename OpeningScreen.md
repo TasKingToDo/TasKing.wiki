@@ -29,7 +29,7 @@ The screen features a **toggle-based system** where:
   * **Password**
 * Pressing **Confirm Sign Up**:
   * Creates and account in Firebase Authentication.
-  * Stores user data in [Firebase]().
+  * Stores user data in [Firebase](https://github.com/ZB103/TasKing/wiki/Database).
   * Displays a success message.
 
 2. **Login Process**
