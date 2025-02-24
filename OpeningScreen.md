@@ -21,7 +21,7 @@ The screen features a **toggle-based system** where:
 | **Forgot Password Link** | Navigates to the password reset screen.                       |
 
 ### Functionality
-1 **Sign-Up Process**
+#1. **Sign-Up Process**
 * Clicking **Sign Up** expands the sign-up form
 * Users enter:
   * **Email**
