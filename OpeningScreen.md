@@ -51,18 +51,20 @@ The screen features a **toggle-based system** where:
 * `email`, `password`, `username` - Stores user input.
 
 ### Event Handlers
-`const toggleLogin = () => {
+```tsx
+const toggleLogin = () => {
     setShowLogin(!showLogin);
     if (showSignUp) setShowSignUp(false);
 };
 const toggleSignup = () => {
     setShowSignUp(!showSignUp);
     if (showLogin) setShowLogin(false);
-};`
+};
 These functions toggle the **login** and **signup** forms
 
 ### Firebase Authentication
-`const signIn = async () => {
+```tsx
+const signIn = async () => {
     try {
         const response = await signInWithEmailAndPassword(auth, email, password);
         console.log(response);
