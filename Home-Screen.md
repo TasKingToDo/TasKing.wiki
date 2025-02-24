@@ -1,9 +1,9 @@
 ## **Home Screen**
 The Home Screen is the first screen users see after logging in. It consists of:
-* Top half: Displays the Shop Screen.
-* Bottom half: Displays the Task Screen.
-* Navigation Bar (Navbar): Contains links to other screens and displays the user’s level and progress bar.
-* Middle Bar: A draggable bar that expands/collapses the top and bottom halves.
+* **Top half**: Displays the **Shop Screen**.
+* **Bottom half**: Displays the **Task Screen**.
+* **Navigation Bar (Navbar)**: Contains links to other screens and displays the user’s **level** and **progress bar**.
+* **Middle Bar**: A draggable bar that expands/collapses the top and bottom halves.
 
 ***
 
@@ -20,8 +20,8 @@ The Home Screen is the first screen users see after logging in. It consists of:
    * **Upward** → Expands the Task Screen.
    * **Downward** → Expands the Shop Screen.
    * **Center position** → Both screens are partially visible.
-2. The Navbar remains visible unless the Shop Screen is fully expanded.
-3. Users gain XP, which updates dynamically in the progress bar.
+2. The **Navbar** remains visible unless the **Shop Screen** is fully expanded.
+3. Users gain XP, which updates dynamically in the **progress bar**.
 ***
 
 ## **Features and Functionality**
