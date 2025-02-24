@@ -15,6 +15,7 @@
 ### * [customMenu](https://github.com/ZB103/TasKing/wiki/customMenu)
 ### * [colors](https://github.com/ZB103/TasKing/wiki/colors)
 ### * [SettingsContext](https://github.com/ZB103/TasKing/wiki/SettingsContext)
+### * [authContext](https://github.com/ZB103/TasKing/wiki/authContext)
 
 ## **Assets**
 ### * [Sprite Design](https://github.com/ZB103/TasKing/wiki/Sprite-Design)
