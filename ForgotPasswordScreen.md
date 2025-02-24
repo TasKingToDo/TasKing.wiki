@@ -23,7 +23,8 @@ const [email, setEmail] = useState('');
 ```
 * `email` -> Stores the email address input.
 
-### Password Reset Function
+## Password Reset Function
+The function that handles the password reset request:
 ```tsx
 const resetPassword = async () => {
     try {
@@ -39,3 +40,33 @@ const resetPassword = async () => {
     }
 };
 ```
+### Functionality
+* If the **email field is empty**, it shows an error alert.
+* Calls Firebase's `sendPasswordResetEmail(email)`.
+* Shows a **success message** and navigates back to the Login Screen.
+
+
+## **Input Handling**
+The email input field updates state when the user types:
+```tsx
+<TextInput
+    value={email}
+    placeholder="Enter Email"
+    autoCapitalize="none"
+    onChangeText={(text) => setEmail(text)}
+/>
+```
+
+
+## **Navigation**
+| **Action**                                     | **Destination**                 |
+|------------------------------------------------|---------------------------------|
+| **Enter email and confirm reset**              | Sends reset email.              |
+| **Reset email received**                       | User follows link in email.     |
+| **Password successfully reset**                | User logs in with new password. |
+
+
+## **Potential Future Improvements**
+* Add loading state while sending the reset email.
+* Improve error handling for invalid email formats.
+* Add a "Back to Login" button for better UX.
