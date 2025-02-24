@@ -33,15 +33,15 @@ The screen features a **toggle-based system** where:
   * Displays a success message.
 
 2. **Login Process**
-* Clicking **Login** expands the login form.
-* Users enter:
-  * **Email**
-  * **Password**
-* Pressing **Confirm Login**:
-  * Authentication via Firebase.
-  * If successful, the user is redirected.
+ * Clicking **Login** expands the login form.
+ * Users enter:
+   * **Email**
+   * **Password**
+ * Pressing **Confirm Login**:
+   * Authentication via Firebase.
+   * If successful, the user is redirected.
 
 3. **Forgot Password**
-* Clicking **Forgot Password?** takes users to a password reset screen
+ * Clicking **Forgot Password?** takes users to a password reset screen
 
 ### Code Breakdown
