@@ -74,6 +74,6 @@ The email input field updates state when the user types:
 ***
 
 ## **Potential Future Improvements**
-* Add loading state while sending the reset email.
-* Improve error handling for invalid email formats.
+* Add **loading state** while sending the reset email.
+* Improve error handling for **invalid email formats**.
 * Add a "Back to Login" button for better UX.
