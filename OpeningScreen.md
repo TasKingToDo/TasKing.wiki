@@ -60,6 +60,7 @@ const toggleSignup = () => {
     setShowSignUp(!showSignUp);
     if (showLogin) setShowLogin(false);
 };
+```
 These functions toggle the **login** and **signup** forms
 
 ### Firebase Authentication
@@ -71,7 +72,8 @@ const signIn = async () => {
     } catch (error) {
         alert('Sign-in failed: ' + error.message);
     }
-};`
+};
+```
 This function logs the user in with Firebase authentication
 
 
