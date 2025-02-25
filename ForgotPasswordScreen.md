@@ -1,3 +1,4 @@
+## **Forgot Password Screen**
 The **Forgot Password Screen** allows users to reset their password by entering their email. If the email is valid, they will receive an email with a password reset link.
 
 ## **How It Works**
