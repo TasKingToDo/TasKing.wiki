@@ -35,7 +35,8 @@
 The **Home Screen** contains:
 * A **top half** (Shop Screen) and **bottom half** (Task Screen).
 * A **draggable middle bar** to switch views.
-* A **navbar** with links to Settings, Friends, Stats, and Task Creation.  [Learn More](https://github.com/ZB103/TasKing/wiki/Home-Screen)
+* A **navbar** with links to Settings, Friends, Stats, and Task Creation.  
+[Learn More](https://github.com/ZB103/TasKing/wiki/Home-Screen)
 
 ### **Shop Screen**
 [Learn More](https://github.com/ZB103/TasKing/wiki/Shop-functionality)
@@ -43,12 +44,14 @@ The **Home Screen** contains:
 ### **Task Screen**
 * View, complete, or delete tasks.
 * Sort tasks by **date**, **name**, or **creation time**.
-* Earn **XP and coins** based on difficulty.  [Learn More]()
+* Earn **XP and coins** based on difficulty.  
+[Learn More]()
 
 ### **Friends Screen**
 * Add & remove friends.
 * View friend **character designs**.
-* Navigate easily using the **Custom Menu**.  [Learn More]()
+* Navigate easily using the **Custom Menu**.  
+[Learn More]()
 
 ### **Create Task Screen**
 * Customize tasks with **name**, **date**, **time**, and **repeat options**.
