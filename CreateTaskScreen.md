@@ -161,10 +161,10 @@ const handleSaveTask = async () => {
 ***
 
 ## **Navigation**
-| **Button**               | **Description**                                                                 |
-|--------------------------|---------------------------------------------------------------------------------|
-| Clicking **Back Button** | Returns to **[Home Screen](https://github.com/ZB103/TasKing/wiki/HomeScreen)**. |
-| Clicking **Save Button** | Savers task to Firestore.                                                       |
+| **Button**               | **Description**                                                                  |
+|--------------------------|----------------------------------------------------------------------------------|
+| Clicking **Back Button** | Returns to **[Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen)**. |
+| Clicking **Save Button** | Savers task to Firestore.                                                        |
 
 ***
 
