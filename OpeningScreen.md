@@ -1,3 +1,4 @@
+## **Opening Screen**
 The **Opening Screen** is the first screen a user sees when they open the app. Users can: 
 * Log in
 * Sign up
