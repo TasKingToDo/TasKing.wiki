@@ -99,12 +99,12 @@ const handleCompleteTask = async (task: Task) => {
 ***
 
 ## **User Interaction**
-| **Action**         | **Result**                       |
-|--------------------|----------------------------------|
-| **Tap Task**       | Expands to reveal details.       |
-| **Swipe Right**    | Marks the task as **Completed**. |
-| **Swipe Left**     | **Deletes** the task.            |
-| **Change Sorting** | Deletes the task.                |
+| **Action**         | **Result**                              |
+|--------------------|-----------------------------------------|
+| **Tap Task**       | Expands to reveal details.              |
+| **Swipe Right**    | Marks the task as **Completed**.        |
+| **Swipe Left**     | **Deletes** the task.                   |
+| **Change Sorting** | Updates task list order.                |
 
 ***
 
