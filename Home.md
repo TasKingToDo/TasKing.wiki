@@ -4,7 +4,7 @@
 > * [Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen)
 > * [Task Screen]()
 > * [Shop Screen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)
-> * [Friends Screen]()
+> * [Friends Screen](https://github.com/ZB103/TasKing/wiki/FriendsScreen)
 > * [Create Task Screen](https://github.com/ZB103/TasKing/wiki/CreateTaskScreen)
 > * [Settings]()
 
@@ -54,7 +54,7 @@ The **Home Screen** contains:
 * View friend **character designs**.
 * Navigate easily using the **Custom Menu**.
 
-[Learn More]()
+[Learn More](https://github.com/ZB103/TasKing/wiki/FriendsScreen)
 
 ### **Create Task Screen**
 * Customize tasks with **name**, **date**, **time**, and **repeat options**.
