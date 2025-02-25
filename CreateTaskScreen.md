@@ -50,21 +50,6 @@ The **Create Task Screen** allows users to:
 />
 
 ```
-* **Levels up** users based on XP.
-* Adjusts the **progress bar** dynamically.
-
-### **XP Progress Bar**
-A **progress bar** visually represents the user's XP progression.
-```tsx
-<Progress.Bar 
-    progress={xpProgress}
-    width={150}
-    height={30}
-    color={colors.accept}
-    borderColor={colors.black}
-/>
-<Text>{Math.round(xpProgress * 100)}%</Text>
-```
 * Ensures **proper date format** (YYYY-MM-DD).
 * Enforces **valid time format** (HH:MM AM/PM).
 
