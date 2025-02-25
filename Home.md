@@ -3,7 +3,7 @@
 > **Quick Links**
 > * [Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen)
 > * [Task Screen]()
-> * [Shop Screen]()
+> * [Shop Screen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)
 > * [Friends Screen]()
 > * [Create Task Screen](https://github.com/ZB103/TasKing/wiki/CreateTaskScreen)
 > * [Settings]()
@@ -37,6 +37,9 @@ The **Home Screen** contains:
 * A **draggable middle bar** to switch views.
 * A **navbar** with links to Settings, Friends, Stats, and Task Creation.
 [Learn More](https://github.com/ZB103/TasKing/wiki/Home-Screen)
+
+### **Shop Screen**
+[Learn More](https://github.com/ZB103/TasKing/wiki/Shop-functionality)
 
 ### **Task Screen**
 * View, complete, or delete tasks.
