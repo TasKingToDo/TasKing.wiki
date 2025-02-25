@@ -6,7 +6,7 @@
 > * [Shop Screen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)
 > * [Friends Screen](https://github.com/ZB103/TasKing/wiki/FriendsScreen)
 > * [Create Task Screen](https://github.com/ZB103/TasKing/wiki/CreateTaskScreen)
-> * [Settings]()
+> * [Settings](https://github.com/ZB103/TasKing/wiki/SettingsScreen)
 
 ***
 
