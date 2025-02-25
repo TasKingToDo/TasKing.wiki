@@ -106,11 +106,11 @@ Once added, friends appear in a **list format**. If no friends exist, a message 
 
 ## **Navigation**
 The **navbar** contains shortcuts to essential screens.
-| **Button**                     | **Description**                                                                            |
-|--------------------------------|--------------------------------------------------------------------------------------------|
-| Clicking **Back Button**       | Navigates back to **[Home Screen](https://github.com/ZB103/TasKing/wiki/SettingsScreen)**. |
-| Clicking **Add Friend Button** | Opens a modal to add friends.                                                              |
-| Clicking **Friend's Name**     | Displays their **character profile**.                                                      |
+| **Button**                     | **Description**                                                                         |
+|--------------------------------|-----------------------------------------------------------------------------------------|
+| Clicking **Back Button**       | Navigates back to **[Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen)**. |
+| Clicking **Add Friend Button** | Opens a modal to add friends.                                                           |
+| Clicking **Friend's Name**     | Displays their **character profile**.                                                   |
 
 ***
 
