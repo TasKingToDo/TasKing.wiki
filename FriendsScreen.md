@@ -7,13 +7,13 @@ The **Friends Screen** allows users to:
 ***
 
 ## **UI Overview**
-| **Feature**             | **Description**                                                |
-|-------------------------|----------------------------------------------------------------|
-| **Friends List**        | Displays a list of added friends.                              |
-| **Add Friend Button**   | Opens a modal to enter a friend’s username.                    |
-| **Search Bar**          | Users can type a username to add a new friend.                 |
-| **Friend Profile View** | Clicking a friend’s name navigates to their character profile. |
-| **Back Button**         | Returns to the Home Screen.                                    |
+| **Feature**             | **Description**                                                                  |
+|-------------------------|----------------------------------------------------------------------------------|
+| **Friends List**        | Displays a list of added friends.                                                |
+| **Add Friend Button**   | Opens a modal to enter a friend’s username.                                      |
+| **Search Bar**          | Users can type a username to add a new friend.                                   |
+| **Friend Profile View** | Clicking a friend’s name navigates to their character profile.                   |
+| **Back Button**         | Returns to the [Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen). |
 
 ***
 
