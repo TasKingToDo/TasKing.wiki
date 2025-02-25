@@ -87,4 +87,4 @@ npx expo start
 
 ## **Need Help?**
 For **bug reports**, **questions**, or **feature requests**, please check:
-* [TasKing Issues]()
+* [TasKing Issues](https://github.com/ZB103/TasKing/issues)
