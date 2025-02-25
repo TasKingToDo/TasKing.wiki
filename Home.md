@@ -1,7 +1,7 @@
 ## **Welcome to the TasKing Wiki**
 **TasKing** is a productivity-based app designed to **help users manage their tasks, level up, and collaborate with friends**. This wiki serves as a **comprehensive guide** to understanding the app’s features, navigation, and usage.
 > **Quick Links**
-> * [Home Screen]()
+> * [Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen)
 > * [Task Screen]()
 > * [Shop Screen]()
 > * [Friends Screen]()
@@ -36,7 +36,7 @@ The **Home Screen** contains:
 * A **top half** (Shop Screen) and **bottom half** (Task Screen).
 * A **draggable middle bar** to switch views.
 * A **navbar** with links to Settings, Friends, Stats, and Task Creation.
-[Learn More]()
+[Learn More](https://github.com/ZB103/TasKing/wiki/Home-Screen)
 
 ### **Task Screen**
 * View, complete, or delete tasks.
