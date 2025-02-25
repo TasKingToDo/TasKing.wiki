@@ -36,6 +36,7 @@ The **Home Screen** contains:
 * A **top half** (Shop Screen) and **bottom half** (Task Screen).
 * A **draggable middle bar** to switch views.
 * A **navbar** with links to Settings, Friends, Stats, and Task Creation.<br>
+
 [Learn More](https://github.com/ZB103/TasKing/wiki/Home-Screen)
 
 ### **Shop Screen**
