@@ -2,7 +2,7 @@
 The **Friends Screen** allows users to:
 * **Add friends** by searching for their username.
 * **View their friends list**.
-* **Click on friends** to view their designed characters.
+* **Click on friends** to view their designed characters (not implemented yet).
 
 ***
 
