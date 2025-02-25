@@ -5,7 +5,7 @@
 > * [Task Screen]()
 > * [Shop Screen]()
 > * [Friends Screen]()
-> * [Create Task Screen]()
+> * [Create Task Screen](https://github.com/ZB103/TasKing/wiki/CreateTaskScreen)
 > * [Settings]()
 
 ***
@@ -54,7 +54,7 @@ The **Home Screen** contains:
 * Customize tasks with **name**, **date**, **time**, and **repeat options**.
 * Adjust **difficulty** to earn XP & rewards.
 * Let AI **generate subtasks** automatically or do it manually.
-[Learn More]()
+[Learn More](https://github.com/ZB103/TasKing/wiki/CreateTaskScreen)
 
 ***
 
