@@ -48,7 +48,7 @@ const resetPassword = async () => {
 ### Functionality
 * If the **email field is empty**, it shows an error alert.
 * Calls Firebase's `sendPasswordResetEmail(email)`.
-* Shows a **success message** and navigates back to the Login Screen.
+* Shows a **success message** and navigates back to the [Login Screen](https://github.com/ZB103/TasKing/wiki/OpeningScreen).
 
 ***
 
