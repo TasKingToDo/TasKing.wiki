@@ -3,6 +3,7 @@
 
 ## **Screens**
 ### * [OpeningScreen](https://github.com/ZB103/TasKing/wiki/OpeningScreen)
+### * [ForgotPasswordScreen](https://github.com/ZB103/TasKing/wiki/ForgotPasswordScreen)
 ### * [HomeScreen](https://github.com/ZB103/TasKing/wiki/Home-Screen)
 ### * [ShopScreen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)
 ### * [TaskScreen](https://github.com/ZB103/TasKing/wiki/Task-Screen)
