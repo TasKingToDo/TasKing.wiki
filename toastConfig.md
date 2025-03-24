@@ -18,6 +18,7 @@ This library handles the toast system, and `BaseToast` is used to customize the 
 |-----------|-------------------|-----------------------------------|
 | `success` | Green (`#2ecc71`) | Task completion, success actions. |
 | `info`    | Blue (`#3498db`)  | Friend requests, general info.    |
+
 Each toast variant shares a **dark background**, white bold titles, and soft secondary text.
 
 ***
