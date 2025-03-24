@@ -1,19 +1,24 @@
 ## **Create Task Screen**
 The **Create Task Screen** allows users to:
-* **Set task details** (name, date, time, repeat frequency).
-* **Assign difficulty levels** (which determine XP and rewards).
-* **Automatically generate subtasks** using AI (not implemented yet).
+* Enter a task with a name, date, and time
+* Set repeat frequency and difficulty
+* Add subtasks (manual or AI-generated)
+* Submit the task to Firestore
+
+It combines form inputs, visual sliders, pickers, and a subtask builder into one flexible and powerful task creation view.
 
 ***
 
-## **UI Overview**
-| **Feature**            | **Description**                                                            |
-|------------------------|----------------------------------------------------------------------------|
-| **Task Name Input**    | Users can enter the task's title.                                          |
-| **Date & Time Input**  | Tasks are assigned a **date** and **time** for scheduling.                 |
-| **Repeat Option**      | Users can select a repeating schedule (Daily, Weekly, Monthly, or Custom). |
-| **Difficulty Slider**  | Adjusts task difficulty, which determines XP & coin rewards.               |
-| **Save Button**        | Saves the task to Firestore and navigates back to Home.                    |
+## **Features Overview**
+| **Feature**               | **Description**                                          |
+|---------------------------|----------------------------------------------------------|
+| **Date & Time Input**     | Schedule the task.                                       |
+| **Repeat Options**        | Set task recurrence (Daily, Weekly, Monthly, or Custom). |
+| **Difficulty Slider**     | Assign task difficulty and earn XP/coins based on it.    |
+| **AI Subtask Generation** | Quickly populate subtasks via AI.                        |
+| **Manual Subtasks**       | Add your own subtasks and edit them inline.              |
+| **Save Task**             | Submits the new task to Firebase Firestore.              |
+| **Dark Mode Support**     | Responsive to user’s dark mode setting.                  |
 
 ***
 
@@ -55,121 +60,106 @@ The **Create Task Screen** allows users to:
 
 ***
 
+## **Task Data Structure**
+The submitted task is saved with this structure:
+```tsx
+{
+  userId: string,
+  name: string,
+  date: string,
+  time: string,
+  subtask: [{ text: string, editable: boolean }],
+  repeat: string | { type: string, interval: number },
+  createdAt: ISODate,
+  xp: number,
+  balance: number,
+  difficulty: string
+}
+```
+
+***
+
+## **Date & Time Input**
+* Date must be in `YYYY-MM-DD` format
+* Time must be in `HH:MM AM/PM` format
+* Input is validated as user types
+
+> Errors are displayed if format is incorrect.
+
+***
+
 ## **Repeat Options**
-Users can set a task to repeat **Daily**, **Weekly**, **Monthly**, or **Custom**.
-```tsx
-<Picker
-    selectedValue={repeat}
-    style={styles.repeatPickers}
-    onValueChange={(itemValue) => setRepeat(itemValue)}
->
-    <Picker.Item label="None" value="none" />
-    <Picker.Item label="Daily" value="daily" />
-    <Picker.Item label="Weekly" value="weekly" />
-    <Picker.Item label="Monthly" value="monthly" />
-    <Picker.Item label="Custom" value="custom" />
-</Picker>
-```
-If **Custom** is selected, users can set:
-```tsx
-<TextInput
-    style={styles.textInput}
-    keyboardType="numeric"
-    value={customRepeatValue}
-    onChangeText={setCustomRepeatValue}
-/>
-<Picker
-    selectedValue={customRepeatType}
-    onValueChange={(itemValue) => setCustomRepeatType(itemValue)}
->
-    <Picker.Item label="Days" value="days" />
-    <Picker.Item label="Weeks" value="weeks" />
-    <Picker.Item label="Months" value="months" />
-</Picker>
-```
-* Users can specify **every X days/weeks/months**.
+| **Option** | **Description**                                    |
+|------------|----------------------------------------------------|
+| None       | No repetition                                      |
+| Daily      | Repeats every day                                  |
+| Weekly     | Repeats every week                                 |
+| Monthly    | Repeats every month                                |
+| Custom     | Custom frequency (e.g., every 3 days/weeks/months) |
+When "Custom" is selected, users provide:
+* A number (e.g., `3`)
+* A type (`days`, `weeks`, or `months`)
 
 ***
 
-## **Task Difficulty (XP & Rewards)**
-Users can set **task difficulty**, which **determines XP & coin rewards**.
-### **Difficulty Levels**
-| **Difficulty** | **XP Earned** | **Coins Earned** |
-|----------------|---------------|------------------|
-| **Very Easy**  | 5 XP          | 5 Coins          |
-| **Easy**       | 10 XP         | 8 Coins          |
-| **Normal**     | 20 XP         | 10 Coins         |
-| **Hard**       | 35 XP         | 12 Coins         |
-| **Very Hard**  | 50 XP         | 15 Coins         |
-
-### **Slider Implementation**
-```tsx
-<Slider
-    style={{ width: 250, height: 40 }}
-    minimumValue={0}
-    maximumValue={4}
-    step={1}
-    value={difficultyIndex}
-    onValueChange={(value) => difficultyIndexRef.current = value}
-    onSlidingComplete={(value) => setDifficultyIndex(value)}
-    minimumTrackTintColor={colors.primary}
-    maximumTrackTintColor={colors.secondary}
-    thumbTintColor={colors.accept}
-/>
-<Text>Reward: {difficultyLevels[difficultyIndex].xp} XP | {difficultyLevels[difficultyIndex].balance} Coins</Text>
-```
-* Selecting **higher difficulty** increases **XP and coin rewards**.
+## **Difficulty and Rewards**
+The slider lets users select a task difficulty. XP and Coin rewards scale accordingly:
+| **Difficulty** | **XP** | **Coins** |
+|----------------|--------|-----------|
+| **Very Easy**  | 5      | 5         |
+| **Easy**       | 10     | 8         |
+| **Normal**     | 20     | 10        |
+| **Hard**       | 35     | 12        |
+| **Very Hard**  | 50     | 15        |
 
 ***
 
-## **Saving the Task**
-When users **press Save**, the task is stored in Firestore
-```tsx
-const handleSaveTask = async () => {
-    try {
-        let repeatData = repeat === "custom"
-            ? { type: customRepeatType, interval: parseInt(customRepeatValue) }
-            : repeat;
+## **Subtasks**
+### **Add Manually**
+Press the ✏️ icon to create a basic subtask.
 
-        const selectedDifficulty = difficultyLevels[difficultyIndex];
+### **Generate with AI**
+Press the 🤖 icon to auto-generate subtasks.
+(Simulated placeholder AI for now)
 
-        await addDoc(collection(FIREBASE_DB, "tasks"), {
-            userId: user.uid,
-            name: name,
-            date: date,
-            time: time,
-            repeat: repeatData,
-            createdAt: new Date().toISOString(),
-            xp: selectedDifficulty.xp,
-            balance: selectedDifficulty.balance,
-            difficulty: selectedDifficulty.label,
-        });
+### **Edit / Delete**
+* Tap a subtask to edit its text
+* Press the ❌ icon to remove it
 
-        alert("Task has been created!");
-        navigation.navigate('Home');
-    } catch (error) {
-        console.error("Error adding document: ", error);
-        alert("Failed to save task.");
-    }
-};
-```
-* **Stores task in Firestore** with:
-  * Name, Date, Time, Repeat settings.
-  * **XP & Coin rewards based on difficulty**.
-* **Navigates back to Home Screen**.
+***
+
+## **Save Task to Firestore**
+When the **Save** button is pressed:
+* All form values are collected
+* Subtasks, XP, balance, and repeat settings are bundled
+* A `tasks` document is created in Firestore
+
+Success → Navigates back to `Home`.
+Failure → Shows an alert with the error.
 
 ***
 
 ## **Navigation**
-| **Button**               | **Description**                                                                  |
-|--------------------------|----------------------------------------------------------------------------------|
-| Clicking **Back Button** | Returns to **[Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen)**. |
-| Clicking **Save Button** | Savers task to Firestore.                                                        |
+| **Button** | **Description**                   |
+|------------|-----------------------------------|
+| **Back**   | Returns to Previous Screen.       |
+| **Save**   | Submits task and returns to Home. |
 
 ***
 
-## **Potential Future Improvements**
-* Allow users to **add subtasks** under a task.
-* Implement **AI-generated subtasks** based on task category.
-* Add **priority levels** for tasks.
-* Enable **collaborative tasks** (assign tasks to friends).
+## **Validation Summary**
+| **Field** | **Validation Rule**                |
+|-----------|------------------------------------|
+| Name      | Required                           |
+| Date      | Format: `YYYY-MM-DD`               |
+| Time      | Format: `HH:MM AM/PM`              |
+| Subtasks  | Optional (can be AI or user added) |
+
+***
+
+## **Tech Stack**
+* **React Native** + **Expo**
+* **Firebase Firestore**
+* **Context API** for Auth & Settings
+* `react-native-gesture-handler` for smooth scrolling
+* `react-native-reanimated` for layout responsiveness
