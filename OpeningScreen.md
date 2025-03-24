@@ -1,101 +1,117 @@
 ## **Opening Screen**
-The **Opening Screen** is the first screen a user sees when they open the app. Users can: 
-* Log in
-* Sign up
-* Reset their password
+The **Opening Screen** is the first screen the user encounters after launching the TasKing app. It allows the user to:
+* **Log in** to an existing account
+* **Sign up** for a new account
+* **Recover a password** via the Forgot Password flow
+This screen also contains animated transitions and uses Firebase Authentication for user management.
 
-The screen features a **toggle-based system** where: 
-* Selecting **Sign Up** hides the **Login** button.
-* Selecting **Login** hides the **Sign Up** button.
-* The **[Forgot Password](https://github.com/ZB103/TasKing/wiki/ForgotPasswordScreen)** link navigates the user to a password reset screen.
+***
+
+## **Features Overview**
+| **Feature**         | **Description**                                                            |
+|---------------------|----------------------------------------------------------------------------|
+| **Login**           | Existing users can log in using their email and password.                  |
+| **Sign Up**         | New users can create an account and initialize their profile in Firestore. |
+| **Toggle Forms**    | Buttons allow switching between Login and Signup forms.                    |
+| **Forgot Password** | Redirects users to a reset screen.                                         |
+| **Animations**      | Fade and scale transition on successful login.                             |
 
 ***
 
 ## UI Elements
-| **Element**                     | **Description**                                        |
-|---------------------------------|--------------------------------------------------------|
-| **Logo**                        | Displays the app logo at the top.                      |
-| **Signup Button**               | Toggles the sign-up form.                              |
-| **Login Button**                | Toggles the login form.                                |
-| **Email Input**                 | Field for entering the email address.                  |
-| **Password Input**              | Field for entering the password.                       |
-| **Confirm Signup/Login Button** | Confirms user authentication.                          |
-| **Forgot Password Link** | Navigates to the password reset screen.                       |
+| **Element**                 | **Description**                                   |
+|-----------------------------|---------------------------------------------------|
+| **Logo Image**              | App branding at the top of the screen.            |
+| **TextInput**               | Inputs for email and password.                    |
+| **Buttons**                 | Toggle Login/Signup, Confirm, Forgot Password.    |
+| **Animated View**           | Used for transition effects on login success.     |
+| **Safe Area + Scroll View** | Ensures keyboard avoidance and responsive layout. |
 
 ***
 
-## Functionality
-1. **Sign-Up Process**
-* Clicking **Sign Up** expands the sign-up form.
-* Users enter:
-  * **Email**
-  * **Password**
-* Pressing **Confirm Sign Up**:
-  * Creates and account in Firebase Authentication.
-  * Stores user data in [Firebase](https://github.com/ZB103/TasKing/wiki/Database).
-  * Displays a success message.
-
-2. **Login Process**
- * Clicking **Login** expands the login form.
- * Users enter:
-   * **Email**
-   * **Password**
- * Pressing **Confirm Login**:
-   * Authentication via Firebase.
-   * If successful, the user is [redirected](https://github.com/ZB103/TasKing/wiki/Home-Screen).
-
-3. **Forgot Password**
- * Clicking **Forgot Password?** takes users to a password reset screen
-
-***
-
-## Code Breakdown
-### State Variables
-* `showLogin` → Determines if the login form is visible.
-* `showSignUp` → Determines if the sign-up form is visible.
-* `email`, `password`, `username` → Stores user input.
-
-### Event Handlers
-```tsx
-const toggleLogin = () => {
-    setShowLogin(!showLogin);
-    if (showSignUp) setShowSignUp(false);
-};
-const toggleSignup = () => {
-    setShowSignUp(!showSignUp);
-    if (showLogin) setShowLogin(false);
-};
-```
-These functions toggle the **login** and **signup** forms
-
-### Firebase Authentication
+## **Authentication Flow**
+**Login**
 ```tsx
 const signIn = async () => {
-    try {
-        const response = await signInWithEmailAndPassword(auth, email, password);
-        console.log(response);
-    } catch (error) {
-        alert('Sign-in failed: ' + error.message);
-    }
+  const response = await signInWithEmailAndPassword(auth, email, password);
+  handleTransition(); // navigate to Home with animation
 };
 ```
-This function logs the user in with Firebase authentication
+
+**Sign Up**
+```tsx
+const signUp = async () => {
+  const response = await createUserWithEmailAndPassword(auth, email, password);
+  await setDoc(doc(FIREBASE_DB, "users", user.uid), {
+    // Initial data structure
+    balance: 0,
+    xp: 0,
+    username: username || "NewUser",
+    ...
+  });
+};
+```
+Upon sign-up, user data is stored in **Firestore**, including:
+* Username
+* XP, Level, Coins
+* Default equipped avatar
+* Resolution setting
+* Inventory arrays (owned items)
 
 ***
 
-## Navigation
-| **Action**                      | **Destination**                                        |
-|---------------------------------|--------------------------------------------------------|
-| Clicking **Login**              | Expands the Login form.                                |
-| Clicking **Signup**             | Expands the Signup form.                               |
-| Clicking **Confirm Login**      | Proceeds with Firebase login,                          |
-| Clicking **Confirm Sign Up**    | Creates a new account in Firebase                      |
-| Clicking **Forgot Password**    | Navigates to the **Forgot Password** screen.           |
+## **Animated Transitions**
+When a user successfully logs in:
+* The screen fades out and scales down
+* Then navigates to the [Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen)
+```tsx
+opacity.value = withTiming(0, { duration: 600 });
+scale.value = withTiming(0.8, { duration: 600 });
+navigation.replace('Home');
+```
 
 ***
 
-## **Potential Future Improvements**
-* Add **validation** for empty fields.
-* Implement a **loading state** during authentication.
-* Improve **error handling** for better user feedback.
-* Enhance **UI with animations** for smoother transitions.
+## **Forgot Password**
+```tsx
+<Pressable onPress={() => navigation.navigate("ForgotPass")}>
+  <Text>Forgot Password? Click Here to Change it.</Text>
+</Pressable>
+```
+Navigates the user to the [ForgotPass](https://github.com/ZB103/TasKing/wiki/ForgotPasswordScreen) screen where they can initiate a reset.
+
+***
+
+## **UX Enhancements**
+* Tapping outside the input dismisses the keyboard.
+* Uses `KeyboardAvoidingView` and `ScrollView` for better mobile behavior.
+* Clears input fields when switching between Login and Signup.
+
+***
+
+## **Default Data on Signup**
+| **Field**           | **Value**                  |
+|---------------------|----------------------------|
+| `level`             | 0                          |
+| `xp`                | 0                          |
+| `balance`           | 0                          |
+| `equipped`          | Body set to a default tone |
+| `ownedBodies`       | All body tones unlocked    |
+| `currentresolution` | `4-bit`                    |
+
+***
+
+## **Navigation Summary**
+| **Action**          | **Target Screen**                  |
+|---------------------|------------------------------------|
+| Confirm Login       | `Home` {after animation)           |
+| Confirm Sign Up     | Stays on screen with success alert |
+| Forgot Password     | `ForgotPass`                       |
+| Toggle Login/Signup | Switches between modes             |
+
+***
+
+## **Notes**
+* Uses **Firebase Authentication** for credential management.
+* Uses **Firestore** for user profile storage.
+* Custom styling through the `colors` file and `SettingsContext`.
