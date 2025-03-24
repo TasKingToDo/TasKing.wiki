@@ -1,110 +1,111 @@
 ## **Task Screen**
-The **Task Screen** is the bottom half of the **[Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen)** and displays all the user’s tasks for the day.
-Users can view, complete, delete, or sort tasks.
-* **The Task Screen remains hidden until the middle bar is dragged up, covering the Shop Screen.**
+The **Task Screen**  is where users can view, complete, delete, sort, and expand their tasks. It is part of the **[Home screen's](https://github.com/ZB103/TasKing/wiki/Home-Screen)** bottom half and plays a central role in daily task management and XP/coin progression in TasKing.
 
 ***
 
-## **UI Overview**
-| **Feature**              | **Description**                                                  |
-|--------------------------|------------------------------------------------------------------|
-| **Task List**            | Displays all tasks retrieved from Firestore.                     |
-| **Swipe Actions**        | Swipe **right** to complete a task, **left** to delete it.       |
-| **Sorting Options**      | Users can sort tasks by **Name**, **Date**, or **Created Time**. |
-| **Expandable Tasks**     | Clicking a task expands it to reveal more details.               |
+## **Features Overview**
+| **Feature**            | **Description**                                                 |
+|------------------------|-----------------------------------------------------------------|
+| **Task List**          | Displays all tasks stored in Firestore for the current user.    |
+| **Swipe Actions**      | Swipe **right** to complete/undo a task, **left** to delete it. |
+| **Repeat Support**     | Supports repeating tasks (daily, weekly, monthly, or custom).   |
+| **Subtask Expansion**  | Press a task to view subtasks.                                  |
+| **XP & Coins Updates** | Completing tasks adjusts user XP and balance.                   |
+| **Sort task**          | Sort tasks by name, date, or time created.                      |
 
 ***
 
-## **Task Functionality**
-### **Fetching Tasks from Firestore**
-Tasks are retrieved from Firestore based on the logged-in user.
+## **Task Object Structure**
+Each task includes:
 ```tsx
-const fetchUserTasks = async () => {
-    if (!user) return;
-
-    try {
-        const q = query(collection(FIREBASE_DB, "tasks"), where("userId", "==", user.uid));
-        const querySnapshot = await getDocs(q);
-        let fetchedTasks: Task[] = querySnapshot.docs.map(doc => ({
-            id: doc.id,
-            name: data.name || "Unnamed Task",
-            date: data.date || "No Date",
-            time: data.time || "No Time",
-            repeat: data.repeat || "none",
-            completed: data.completed ?? false,
-            createdAt: data.createdAt || "No Timestamp",
-        }));
-
-        setTasks(sortTasks(fetchedTasks, sortOption));
-    } catch (error) {
-        console.error("Error fetching tasks:", error);
-    } finally {
-        setLoading(false);
-    }
-};
+{
+  id: string,
+  name: string,
+  date: string,
+  time: string,
+  repeat: "none" | "daily" | "weekly" | "monthly" | { type: "days" | "weeks" | "months", interval: number },
+  completed: boolean,
+  createdAt: string,
+  subtasks: { text: string }[]
+}
 ```
-* Fetches only tasks **assigned to the logged-in user**.
-* Uses `sortTasks()` to arrange tasks by **Name**, **Date**, or **Created Time**.
-
-### **Sorting Task**
-Tasks can be sorted using the `Picker` component.
-```tsx
-const sortTasks = (tasks: Task[], option: string): Task[] => {
-    return [...tasks].sort((a, b) => {
-        if (option === 'name') return a.name.localeCompare(b.name);
-        if (option === 'date') return new Date(a.date).getTime() - new Date(b.date).getTime();
-        if (option === 'createdAt') return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
-        if (option === 'reverseCreatedAt') return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-        return 0;
-    });
-};
-```
-* Users can sort tasks by:
-  * **Name**
-  * **Date**
-  * **Created Time (Oldest First)**
-  * **Created Time (Newest First)**
-
-### **Swipe to Complete or Delete Tasks**
-Users can **swipe left** to delete a task or **swipe right** to complete it.
-```tsx
-const handleCompleteTask = async (task: Task) => {
-    if (!user) return;
-
-    try {
-        const taskRef = doc(FIREBASE_DB, "tasks", task.id);
-        const userRef = doc(FIREBASE_DB, "users", user.uid);
-
-        // Fetch user data
-        const userSnap = await getDoc(userRef);
-        const userData = userSnap.data();
-
-        // XP & Balance Updates
-        const newXp = task.completed ? userData.xp - task.xp : userData.xp + task.xp;
-        const newBalance = task.completed ? userData.balance - task.balance : userData.balance + task.balance;
-
-        await updateDoc(userRef, { xp: Math.max(0, newXp), balance: Math.max(0, newBalance) });
-        await updateDoc(taskRef, { completed: !task.completed });
-
-        alert(task.completed ? "Task undone! XP and coins removed." : "Task completed! XP and coins added.");
-        fetchUserTasks();
-    } catch (error) {
-        console.error("Error updating task:", error);
-    }
-};
-```
-* Completing a task **adds XP and coins**.
-* Undoing a task **removes XP and coins**.
 
 ***
 
-## **User Interaction**
-| **Action**         | **Result**                              |
-|--------------------|-----------------------------------------|
-| **Tap Task**       | Expands to reveal details.              |
-| **Swipe Right**    | Marks the task as **Completed**.        |
-| **Swipe Left**     | **Deletes** the task.                   |
-| **Change Sorting** | Updates task list order.                |
+## **Swipe Actions**
+| **Swipe Directions** | **Action**    | **Effect**                               |
+|----------------------|---------------|------------------------------------------|
+| **Right**            | Complete/Undo | Adjust XP and balance, repeat if needed. |
+| **Left**             | Delete Task   | Removes the task from Firestore.         |
+
+***
+
+## **Task Sorting**
+Users can sort their tasks via a dropdown:
+```tsx
+<Picker>
+  <Picker.Item label="Name" value="name" />
+  <Picker.Item label="Date" value="date" />
+  <Picker.Item label="Time Created (Oldest First)" value="createdAt" />
+  <Picker.Item label="Time Created (Newest First)" value="reverseCreatedAt" />
+</Picker>
+```
+
+***
+
+## **Subtask Expnasion**
+If a task contains subtasks, tapping the task reveals them:
+```tsx
+• Buy groceries  
+• Wash dishes  
+• Call mom
+```
+Only expands if `subtasks.length > 0`.
+
+***
+
+## **XP & Coin System**
+Completing a task triggers:
+* **XP & Balance gain**
+* **Repeat logic** (if the task is recurring)
+* **Toast Notification** (customized)
+
+Example:
+> ✅ Task Completed!
+> You gained 20 XP and 10 coins.
+
+Undoing a task reverses the rewards.
+
+***
+
+## **Repeat Task Logic**
+If a task is set to repeat:
+* **Updates** `date` **field** based on interval
+* Keeps task in the list for the next cycle
+
+Supported repeat types:
+* `"daily"` → +1 day
+* `"weekly"` → +7 days
+* `"monthly"` → +1 month
+* `Custom` → based on `type` and `interval`
+
+***
+
+## **Toast Notifications**
+Using [toastConfig](https://github.com/ZB103/TasKing/wiki/toastConfig), each task update displays a styled message:
+* **Green** for completion
+* **Blue** for undo
+* Custom messages depending on XP and coin flow
+
+***
+
+## **User Interaction Summary**
+| **Action**      | **Outcome** |
+|-----------------|-|
+| Tap Task        | |
+| Swipe right     | |
+| Swipe left      | |
+| Change dropdown | |
 
 ***
 
