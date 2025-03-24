@@ -23,99 +23,45 @@ Users can add friends by entering a **valid username**. The system ensures:
 * Users **can't add themselves**.
 * Users **can’t add the same friend twice**.
 
-### **Function to Add Friends**
-The middle bar is controlled using **Reanimated** for smooth transitions.
-```tsx
-const handleAddFriend = async () => {
-    if (!friendUsername.trim()) {
-        Alert.alert("Error", "Please enter a username.");
-        return;
-    }
+## **Viewing Friend's Character**
+When a friend is selected:
 
-    try {
-        const q = query(collection(FIREBASE_DB, "users"), where("username", "==", friendUsername.trim()));
-        const querySnapshot = await getDocs(q);
-
-        if (querySnapshot.empty) {
-            Alert.alert("Error", "No user found with that username.");
-            return;
-        }
-
-        const friendDoc = querySnapshot.docs[0];
-        const friendData = friendDoc.data();
-        const friendId = friendDoc.id;
-
-        if (friendId === user.uid) {
-            Alert.alert("Error", "You cannot add yourself as a friend.");
-            return;
-        }
-
-        const userRef = doc(FIREBASE_DB, "users", user.uid);
-        const friendRef = doc(FIREBASE_DB, "users", friendId);
-
-        // Fetch current user's friends list
-        const userSnap = await getDoc(userRef);
-        const userData = userSnap.data();
-        const currentFriends = userData.Friends || [];
-
-        if (currentFriends.includes(friendUsername.trim())) {
-            Alert.alert("Error", "You are already friends with this user.");
-            return;
-        }
-
-        // Update both users' friends list
-        await updateDoc(userRef, { Friends: [...currentFriends, friendUsername.trim()] });
-        await updateDoc(friendRef, { Friends: [...(friendData.Friends || []), userData.username] });
-
-        setFriends([...currentFriends, friendUsername.trim()]); 
-        setFriendUsername("");
-        setModalVisible(false);
-        Alert.alert("Success", `${friendUsername} has been added as a friend!`);
-    } catch (error) {
-        console.error("Error adding friend:", error);
-        Alert.alert("Error", "Something went wrong. Please try again.");
-    }
-};
-```
-* **Validates input** to ensure a username is entered.
-* **Finds the user** in Firestore.
-* **Checks for duplicates and prevents self-adding**.
-* **Updates both users’ friend lists**.
+* A modal appears showing:
+    * Username & level
+    * Character images for:
+        * Body
+        * Shoes
+        * Shirt
+        * Pants
+        * Hat
+        * Accessory
+    * (A placeholder appears if any are missing)
 
 ***
 
-## **Viewing Friends List**
-Once added, friends appear in a **list format**. If no friends exist, a message displays:
-`"You have no friends"`
-### **Friend List UI Code**
-```tsx
-<FlatList
-    data={friends}
-    keyExtractor={(item, index) => index.toString()}
-    renderItem={({ item }) => (
-        <Text style={{ fontSize: 20, padding: 10 }}>
-            {item.username}
-        </Text>
-    )}
-/>
-```
-* Dynamically **renders all friends** in a scrollable list.
-* **Displays username** for each friend.
+## **Smart UX**
+* Prevents:
+    * Adding yourself.
+    * Sending multiple requests to the same user.
+
+* Displays:
+    * Empty state text: `"You have no friends"` when list is empty.
+    * Modal layout adjusts for **dark/light mode**.
+
 
 ***
 
-## **Navigation**
-The **navbar** contains shortcuts to essential screens.
-| **Button**                     | **Description**                                                                         |
-|--------------------------------|-----------------------------------------------------------------------------------------|
-| Clicking **Back Button**       | Navigates back to **[Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen)**. |
-| Clicking **Add Friend Button** | Opens a modal to add friends.                                                           |
-| Clicking **Friend's Name**     | Displays their **character profile**.                                                   |
+## **Navigation Integration**
+* "Back" button returns to Home Screen.
+* **Notification icon** shows friend requests.
+* Navbar includes:
+    * Menu
+    * Add Friend Button
 
 ***
 
 ## **Potential Future Improvements**
-* Add a **search filter** for the friend list.
-* Implement **friend requests** instead of auto-adding.
-* Add **friend avatars** for better visualization.
-* Improve **error handling** for failed friend requests.
+* Add search/filter to friend list
+* Add friend status indicators (online/offline)
+* Show more character stats in modal
+* Group friends by XP level
