@@ -100,16 +100,35 @@ Using [toastConfig](https://github.com/ZB103/TasKing/wiki/toastConfig), each tas
 ***
 
 ## **User Interaction Summary**
-| **Action**      | **Outcome** |
-|-----------------|-|
-| Tap Task        | |
-| Swipe right     | |
-| Swipe left      | |
-| Change dropdown | |
+| **Action**      | **Outcome**                            |
+|-----------------|----------------------------------------|
+| Tap Task        | Expand to show subtasks (if available) |
+| Swipe right     | Complete or undo task                  |
+| Swipe left      | Delete task                            |
+| Change dropdown | Resort task list                       |
+
+***
+
+## **Task Styling**
+| **Style**       | **Purpose**                                |
+|-----------------|--------------------------------------------|
+| `completedTask` | Adds a green background to completed tasks |
+| `taskContainer` | Card-like shadow and padding               |
+| `sortPicker`    | Controls dropdown style                    |
+| `subtasks`      | Indented and styled bullet points          |
+
+***
+
+## **Under the Hood**
+* **Firebase Firestore**: Stores all task data by user
+* `onSnapshot`: Live updates when Firestore data changes
+* `Swipeable` from `react-native-gesture-handler`: Handles swipe logic
+* **Context Providers**: Dark mode, auth, and settings support
 
 ***
 
 ## **Potential Future Improvements**
-* Add **animations** when expanding tasks.
-* Implement **custom categories** for tasks.
-* Improve **error handling** for Firestore operations.
+* Color-coded task categories
+* Priority-based sorting
+* Subtask checkboxes
+* Daily XP tracker
