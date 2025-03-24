@@ -72,6 +72,7 @@ Completing a task triggers:
 
 Example:
 > ✅ Task Completed!
+
 > You gained 20 XP and 10 coins.
 
 Undoing a task reverses the rewards.
