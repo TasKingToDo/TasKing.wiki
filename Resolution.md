@@ -39,59 +39,44 @@ The modal UI uses:
     * Locked resolutions
     * Currently selected resolution
 
-### **Draggable Middle Bar**
-The middle bar is controlled using **Reanimated** for smooth transitions.
+Each option updates the user's **current resolution** in Firestore.
+
+***
+
+## **Firestore Integration**
+The selected resolution is saved per user:
 ```tsx
-const gesture = Gesture.Pan()
-    .onUpdate((event) => {
-        translateY.value = event.translationY;
-    })
-    .onEnd(() => {
-        let targetPosition = MID_POSITION;
-        if (translateY.value < -height * 0.15) {
-            targetPosition = TOP_EXPANDED;
-        } else if (translateY.value > height * 0.15) {
-            targetPosition = BOTTOM_EXPANDED;
-        }
-        translateY.value = withSpring(targetPosition);
-    });
+await updateDoc(userRef, { currentresolution: resolution });
 ```
-* Determines how much the user drags the bar.
-* Expands/collapses **[Shop Screen](https://github.com/ZB103/TasKing/wiki/Shop-functionality)** and **[Task Screen](https://github.com/ZB103/TasKing/wiki/Task-Screen)** accordingly.
-
-### **XP & Level Progression**
-The XP system calculates user levels dynamically.
+Balance and progress requirements are checked:
 ```tsx
-const calculateLevel = (xp) => {
-    let level = 0;
-    let xpThreshold = 0;
-    let nextThreshold = 20;
-
-    while (xp >= xpThreshold + nextThreshold) {
-        xpThreshold += nextThreshold;
-        level++;
-        nextThreshold += 20;
-    }
-
-    return { level, xpThreshold, nextThreshold };
-};
+if (progress < requiredProgress || balance < cost) {
+  alert("Requirements not met.");
+}
 ```
-* **Levels up** users based on XP.
-* Adjusts the **progress bar** dynamically.
 
-### **XP Progress Bar**
-A **progress bar** visually represents the user's XP progression.
-```tsx
-<Progress.Bar 
-    progress={xpProgress}
-    width={150}
-    height={30}
-    color={colors.accept}
-    borderColor={colors.black}
-/>
-<Text>{Math.round(xpProgress * 100)}%</Text>
+***
+
+## **Locked Resolution Behavior**
+If a user tries to select a locked resolution:
+* The button is **disabled**.
+* A message displays:
+```makefile
+(Progress: 75/100, Cost: 100)
 ```
-* Displays XP progress as a percentage.
+Once the user meets the criteria:
+* The resolution **unlocks automatically**.
+* It's stored in Firestore.
+* A visual border highlights the selected resolution.
+
+***
+
+## **How to Earn Progress and Balance**
+Progress is earned through:
+* Completing tasks
+
+Balance is earned through:
+* Task completion (based on difficulty)
 
 ***
 
