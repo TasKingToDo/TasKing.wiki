@@ -1,19 +1,20 @@
 ## **Friends Screen**
 The **Friends Screen** allows users to:
-* **Add friends** by searching for their username.
-* **View their friends list**.
-* **Click on friends** to view their designed characters (not implemented yet).
+* View and manage their current friends.
+* Send, accept, decline, or cancel friend requests.
+* View a friend’s **character** and **stats**.
+* Be notified in real-time when new requests are received.
 
 ***
 
 ## **UI Overview**
-| **Feature**             | **Description**                                                                  |
-|-------------------------|----------------------------------------------------------------------------------|
-| **Friends List**        | Displays a list of added friends.                                                |
-| **Add Friend Button**   | Opens a modal to enter a friend’s username.                                      |
-| **Search Bar**          | Users can type a username to add a new friend.                                   |
-| **Friend Profile View** | Clicking a friend’s name navigates to their character profile.                   |
-| **Back Button**         | Returns to the [Home Screen](https://github.com/ZB103/TasKing/wiki/Home-Screen). |
+| **Feature**                | **Description**                                             |
+|----------------------------|-------------------------------------------------------------|
+| **View Friends**           | Shows all accepted friends with profile and level.          |
+| **Friend Requests**        | Accept, decline, or cancel requests using a modal.          |
+| **Add Friends**            | Enter a username to send a friend request.                  |
+| **Toast Notifications**    | Real-time alerts for incoming friend requests.              |
+| **View Character Display** | Tap a friend to preview their character and equipped items. |
 
 ***
 
