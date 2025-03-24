@@ -71,8 +71,7 @@ Completing a task triggers:
 * **Toast Notification** (customized)
 
 Example:
-> ✅ Task Completed!
-
+> ✅ Task Completed!  
 > You gained 20 XP and 10 coins.
 
 Undoing a task reverses the rewards.
