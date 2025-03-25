@@ -2,6 +2,8 @@ The shop page allows the user to customize the character's appearance by purchas
   
 The top half of the shop page displays the character as customized by the user. This half of the screen is visible on the [home screen](https://github.com/ZB103/TasKing/wiki/Home-Screen). The bottom half of the page is a multi-tab, scrolling menu in which the player can purchase and equip items. The items are organized by type: body, shirt, pants, shoes, hat, and accessories. This half of the screen is not visible until the home screen is pulled down to reveal it. Accessories (except for body) have a "blank" option that allows it to be removed.  
   
+Items in the shop display all available items in the currently selected resolution. Owned items are listed first, in order of purchase. Unowned items are listed second and are overlayed with a red X symbol. Clicking an owned item equips it. Clicking an unowned item prompts an alert that asks the user to confirm purchase. If purchase is cancelled, nothing happens. If purchase is confirmed, user's balance is checked. If user's balance is insufficient for purchasing the item, it prompts an alert that says the user has insufficient funds. If user's balance is sufficient, price is removed from the balance and the item is moved from the unowned items to the owned items in the database. This is automatically reflected on the screen. This item can then be tapped to equip as an owned item.  
+  
 Installation packages:  
 * npm install @react-navigation/native @react-navigation/native-stack  
 * npm install react-native-screens react-native-safe-area-context  
