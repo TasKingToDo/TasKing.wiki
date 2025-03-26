@@ -6,7 +6,7 @@
 
 In the TasKing root directory, run the command: 
 
-`npx react-native bundle --entry-file app/index.tsx --bundle-output android/app/src/main/assets/index.android.bundle --platform android --dev false --reset-cache`
+```npx react-native bundle --entry-file app/index.tsx --bundle-output android/app/src/main/assets/index.android.bundle --platform android --dev false --reset-cache```
 
 ***
 
