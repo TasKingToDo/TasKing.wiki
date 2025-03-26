@@ -119,6 +119,13 @@ Using [toastConfig](https://github.com/ZB103/TasKing/wiki/toastConfig), each tas
 
 ***
 
+## Push Notifications
+| **Function**                | **Purpose**                                               |
+|-----------------------------|-----------------------------------------------------------|
+| scheduleNotificaiton        | Schedules notification using presetHours and current time |
+| handlePresetSelection       | Allows choice between 1, 2, or 24-hour reminder           |
+
+
 ## **Under the Hood**
 * **Firebase Firestore**: Stores all task data by user
 * `onSnapshot`: Live updates when Firestore data changes
