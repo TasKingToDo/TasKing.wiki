@@ -12,7 +12,7 @@ npx react-native bundle --entry-file app/index.tsx --bundle-output android/app/s
 
 ***
 
-## using Gradle
+## Using Gradle
 
 Ensure that the Android SDK is installed on your PC and is in your PATH if on Windows.
 
