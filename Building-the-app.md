@@ -2,13 +2,13 @@
 
 ## Using Metro
 
-***
 
 In the TasKing root directory, run the command `npx react-native bundle --entry-file app/index.tsx --bundle-output android/app/src/main/assets/index.android.bundle --platform android --dev false --reset-cache`
 
+***
+
 ## using Gradle
 
-***
 
 Ensure that the Android SDK is installed on your PC and is in your PATH if on Windows.
 
