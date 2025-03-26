@@ -4,7 +4,7 @@
 
 ## Using Metro
 
-In the TasKing root directory, run the command: 
+In the TasKing root directory, run the following command: 
 
 ```
 npx react-native bundle --entry-file app/index.tsx --bundle-output android/app/src/main/assets/index.android.bundle --platform android --dev false --reset-cache
@@ -16,12 +16,16 @@ npx react-native bundle --entry-file app/index.tsx --bundle-output android/app/s
 
 Ensure that the Android SDK is installed on your PC and is in your PATH if on Windows.
 
-In the TasKing root directory, run the command: 
+In the TasKing root directory, run the following command: 
 
-`npx expo prebuild` 
+```
+npx expo prebuild
+```
 
 After execution, navigate to the `.android` directory in CLI and run the command 
 
-`gradlew assembleDebug` for testing or 
+`gradlew assembleDebug` for testing
+
+or
 
 `gradlew assembleRelease` for a release build.
