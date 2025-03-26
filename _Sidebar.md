@@ -27,3 +27,6 @@
 ### * [Gemini AI](https://github.com/ZB103/TasKing/wiki/Gemini-AI-Integration)
 ### * [Data Storage](https://github.com/ZB103/TasKing/wiki/Firestore-Data-Storage)
 ### * [Data Functions](https://github.com/ZB103/TasKing/wiki/Data-Functions)
+
+## **Development**
+### * [Building the App](https://github.com/ZB103/TasKing/wiki/Building-the-app/)
