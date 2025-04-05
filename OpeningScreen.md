@@ -15,6 +15,7 @@ This screen also contains animated transitions and uses Firebase Authentication 
 | **Toggle Forms**    | Buttons allow switching between Login and Signup forms.                    |
 | **Forgot Password** | Redirects users to a reset screen.                                         |
 | **Animations**      | Fade and scale transition on successful login.                             |
+| **Alerts**          | Welcome/welcome back alerts display upon signup and login, respectively.   |
 
 ***
 
