@@ -18,6 +18,7 @@
 ### * [SettingsContext](https://github.com/ZB103/TasKing/wiki/SettingsContext)
 ### * [authContext](https://github.com/ZB103/TasKing/wiki/authContext)
 ### * [toastConfig](https://github.com/ZB103/TasKing/wiki/toastConfig)
+### * [useTheme](https://github.com/ZB103/TasKing/wiki/useTheme)
 
 ## **Assets**
 ### * [Sprite Design](https://github.com/ZB103/TasKing/wiki/Sprite-Design)
