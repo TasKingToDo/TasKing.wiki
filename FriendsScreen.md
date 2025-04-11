@@ -115,6 +115,4 @@ When a friend is selected:
 
 ## **Potential Future Improvements**
 * Add search/filter to friend list
-* Add friend status indicators (online/offline)
-* Show more character stats in modal
 * Group friends by XP level
