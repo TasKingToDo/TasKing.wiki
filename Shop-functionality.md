@@ -11,6 +11,8 @@ Item prices are as follows:
   
 Items in the shop display all available items in the currently selected resolution. Owned items are listed first, in order of purchase. Unowned items are listed second and are overlayed with a red X symbol. Clicking an owned item equips it. Clicking an unowned item prompts an alert that asks the user to confirm purchase. If purchase is cancelled, nothing happens. If purchase is confirmed, user's balance is checked. If user's balance is insufficient for purchasing the item, it prompts an alert that says the user has insufficient funds. If user's balance is sufficient, price is removed from the balance and the item is moved from the unowned items to the owned items in the database. This is automatically reflected on the screen. This item can then be tapped to equip as an owned item.  
   
+Background sky changes based on user device time of day using the Date function. Daytime shows a day sky, sunrise/sunset shows a golden hour sky, and nighttime shows a night sky.  
+  
 Installation packages:  
 * npm install @react-navigation/native @react-navigation/native-stack  
 * npm install react-native-screens react-native-safe-area-context  
