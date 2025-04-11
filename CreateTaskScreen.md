@@ -2,6 +2,7 @@
 The **Create Task Screen** allows users to:
 * Enter a task with a name, date, and time
 * Set repeat frequency and difficulty
+* Add a collaborator and edit their permissions
 * Add subtasks (manual or AI-generated)
 * Submit the task to Firestore
 
@@ -10,15 +11,17 @@ It combines form inputs, visual sliders, pickers, and a subtask builder into one
 ***
 
 ## **Features Overview**
-| **Feature**               | **Description**                                          |
-|---------------------------|----------------------------------------------------------|
-| **Date & Time Input**     | Schedule the task.                                       |
-| **Repeat Options**        | Set task recurrence (Daily, Weekly, Monthly, or Custom). |
-| **Difficulty Slider**     | Assign task difficulty and earn XP/coins based on it.    |
-| **AI Subtask Generation** | Quickly populate subtasks via AI.                        |
-| **Manual Subtasks**       | Add your own subtasks and edit them inline.              |
-| **Save Task**             | Submits the new task to Firebase Firestore.              |
-| **Dark Mode Support**     | Responsive to user’s dark mode setting.                  |
+| **Feature**                  | **Description**                                                     |
+|------------------------------|---------------------------------------------------------------------|
+| **Date & Time Input**        | Schedule the task.                                                  |
+| **Repeat Options**           | Set task recurrence (Daily, Weekly, Monthly, or Custom).            |
+| **Difficulty Slider**        | Assign task difficulty and earn XP/coins based on it.               |
+| **Collaborator Selection**   | Select a friend to collaborate on a task with.                      |
+| **Collaborator Permissions** | Select permissions for collaborator, complete or edit and complete. |
+| **AI Subtask Generation**    | Quickly populate subtasks via AI.                                   |
+| **Manual Subtasks**          | Add your own subtasks and edit them inline.                         |
+| **Save Task**                | Submits the new task to Firebase Firestore.                         |
+| **Dark Mode Support**        | Responsive to user’s dark mode setting.                             |
 
 ***
 
@@ -74,6 +77,8 @@ The submitted task is saved with this structure:
   xp: number,
   balance: number,
   difficulty: string
+  collaboratorId: string
+  collaboratorPermission: string
 }
 ```
 
