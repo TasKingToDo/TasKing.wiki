@@ -76,8 +76,8 @@ The submitted task is saved with this structure:
   createdAt: ISODate,
   xp: number,
   balance: number,
-  difficulty: string
-  collaboratorId: string
+  difficulty: string,
+  collaboratorId: string,
   collaboratorPermission: string
 }
 ```
