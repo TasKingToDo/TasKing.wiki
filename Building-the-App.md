@@ -1,31 +1,17 @@
-# Important: The application is currently unable to bundle into an apk due to structuring issues. This page will remain as a guide for when it is able to do so
-
 ***
 
-## Using Metro
+## Using Expo EAS
 
-In the TasKing root directory, run the following command: 
-
-```
-npx react-native bundle --entry-file app/index.tsx --bundle-output android/app/src/main/assets/index.android.bundle --platform android --dev false --reset-cache
-```
-
-***
-
-## Using Gradle
-
-Ensure that the Android SDK is installed on your PC and is in your PATH if on Windows.
-
-In the TasKing root directory, run the following command: 
+Developers may build a debug version of the app using Expo's EAS. First, install the required packages with this command, providing accurate information for the TasKing app.
 
 ```
-npx expo prebuild
+npm install --global eas-cli && npx create-expo-app
 ```
 
-After execution, navigate to the `.android` directory in CLI and run the command 
+When the packages are successfully installed, run the following command.
 
-`gradlew assembleDebug` for testing
+```
+eas build
+```
 
-or
-
-`gradlew assembleRelease` for a release build.
+Log in with an EAS account and choose the platform of choice to be compiled. If choosing android, the newly-created eas.json file in the app's root directory may be edited to generate Android App Bundle (.aab) files or Android Package Kit (.apk) files depending on the developer's needs.
