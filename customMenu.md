@@ -1,154 +1,97 @@
-## **Custom Menu**
-The **Custom Menu** provides a **popover-based navigation system** using:
-* `react-native-popover-view` for menu popups.
-* `Pressable` **components** for menu buttons.
-* `Entypo` **icons** from Expo for visual representation.
-One of the menu options opens a **modal** for **Resolution Upgrades**.
+# Custom Menu
 
-***
+The **Custom Menu** is a floating button component that provides quick access to essential screens like Friends, Stats, Resolution Upgrades, and Settings. It also shows real-time indicators for friend requests and resolution progress.
 
-## **UI Overview**
-| **Feature**           | **Description** |
-|-----------------------|-----------------|
-| **Menu Button**       | Opens the popover menu when clicked. |
-| **Friends Button**    | Navigates to the **Friends Screen**. |
-| **Statistics Button** | Navigates to the **Stats Screen**. |
-| **Resolution Button** | Opens a modal for **Resolution Upgrades**. |
-| **Settings Button**   | Navigates to the **Settings Screen**. |
+---
 
-***
+## Features Summary
 
-## **Required Installation**
-To use the **popover menu**, install:
-```sh
-npm install react-native-popover-view
+| Feature                | Description                                              |
+|------------------------|----------------------------------------------------------|
+| **Popover Menu**       | Tap opens a menu with navigation options                 |
+| **Animated Badge**     | Red dot badge shows if any new friend requests exist     |
+| **Resolution Modal**   | Tap 'Resolution' to select or unlock new visual fidelity |
+| **Firestore Sync**     | Pulls real-time balance, resolution status, and stats    |
+| **Responsive Design**  | Works across all platforms and themes                    |
+
+---
+
+## Navigation Options
+
+The popover offers four routes:
+
+1. **Friends** (👤)
+2. **Statistics** (📈)
+3. **Resolution** (⬆️)
+4. **Settings** (⚙️)
+
+```tsx
+<PressableButton onPress={handleFriendsNav}>
+  <User ... />
+  <Text>Friends</Text>
+</PressableButton>
 ```
 
-***
+---
 
-## **Popover Menu Implementation**
-The **menu icon** opens a popover with different navigation options.
-```tsx
-<Popover 
-    from={(
-        <Pressable style={styles.menu} onPress={() => setShowPopover(true)}>
-            <Entypo name="menu" color={settings.darkMode ? colors.white : colors.black} size={70} />
-        </Pressable>
-    )}
-    isVisible={showPopover}
-    onRequestClose={handleCloseMenu}
-    backgroundStyle={{backgroundColor: 'transparent'}}
-    arrowSize={{width: 55, height: 10}}
-    popoverStyle={{backgroundColor: settings.darkMode ? colors.secondary : colors.primary}}>
-    <View>
-        <Pressable style={styles.buttonItems} onPress={handleFriendsNav}>
-            <Entypo name="user" size={50} />
-            <Text style={{ fontSize: 40 }}>Friends</Text>
-        </Pressable>
-        <Pressable style={styles.buttonItems} onPress={handleStatsNav}>
-            <Entypo name="line-graph" size={50} />
-            <Text style={{ fontSize: 40 }}>Statistics</Text>
-        </Pressable>
-        <Pressable style={styles.buttonItems} onPress={() => setShowPopover(false)}>
-            <Entypo name="arrow-up" size={50} />
-            <Text style={{ fontSize: 40 }}>Resolution</Text>
-        </Pressable>
-        <Pressable style={styles.buttonItems} onPress={handleSettingsNav}>
-            <Entypo name="cog" size={50} />
-            <Text style={{ fontSize: 40 }}>Settings</Text>
-        </Pressable>
-    </View>
-</Popover>
+## Real-Time Friend Request Indicator
+
+Listens to the `friendRequests` collection:
+
+```ts
+const friendRequestsQuery = query(collection(FIREBASE_DB, 'friendRequests'),
+  where('receiverId', '==', user.uid));
 ```
-* **Opens a popover** when the menu button is pressed.
-* **Contains navigation buttons** for different screens.
-* Uses `Entypo` **icons** for a visual experience.
 
-***
+If any requests exist, it shows a small badge on the menu icon.
 
-## **Navigation Functions**
-Each menu item **closes the popover** and navigates to the corresponding screen.
-### **Navigate to Friends Screen**
-```tsx
-const handleFriendsNav = () => {
-    setShowPopover(false);
-    navigation.navigate('Friends');
+---
+
+## Resolution Upgrade System
+
+- Three resolution tiers: `fourBit`, `eightBit`, `sixteenBit`
+- User's current resolution is stored under `users/{uid}`
+- Unlock logic checks progress and balance:
+
+```ts
+if (resolution === "eightBit") {
+  cost = 100;
+  requiredProgress = 100;
 }
 ```
 
-### **Navigate to Statistics Screen**
-```tsx
-const handleStatsNav = () => {
-    setShowPopover(false);
-    navigation.navigate('Stats');
-}
+### Unlock Requirements
+
+| Tier         | Progress Required | Coins Required |
+|--------------|-------------------|----------------|
+| **8-bit**    | 100 tasks         | 100 coins      |
+| **16-bit**   | 400 tasks         | 250 coins      |
+
+Once unlocked, users can switch freely between tiers.
+
+---
+
+## Firestore Integration
+
+- **Balance** and **resolution** are stored in the `users` collection
+- **Task progress** pulled from `stats` collection
+- All changes update Firestore automatically
+
+```ts
+await updateDoc(userRef, {
+  balance: newBalance,
+  currentresolution: resolution,
+  unlockedResolutions: [...]
+});
 ```
 
-### **Navigate to Settings Screen**
-```tsx
-const handleSettingsNav = () => {
-    setShowPopover(false);
-    navigation.navigate('Settings');
-}
-```
-* **Automatically closes** the menu after selection.
-* **Uses React Navigation** to switch screens.
+---
 
-***
+## Additional Details
 
-## **Resolution Upgrade Modal**
-The **Resolution Upgrade button** opens a modal instead of navigating.
-```tsx
-<Pressable style={styles.buttonItems} onPress={() => setShowPopover(false)}>
-    <Entypo name="arrow-up" size={50} />
-    <Text style={{ fontSize: 40 }}>Resolution</Text>
-</Pressable>
-```
-* **Triggers a modal** for in-app upgrades.
+- `Popover` is from `react-native-popover-view`
+- Uses `FadeIn` and `FadeOut` from `react-native-reanimated` for animations
+- Colors are applied via `useTheme()` and match global theme mode
+- Contains a `Modal` with resolution buttons and unlock status feedback
 
-***
-
-## **Styling**
-| **Style Property** | **Purpose**                    |
-|--------------------|--------------------------------|
-| `.container`       | Holds the popover menu.        |
-| `.menu`            | Styles the menu button.        |
-| `.buttonItems`     | Styles each menu option.       |
-| `.divider`         | Creates spacing between items. |
-
-```tsx
-const styles = StyleSheet.create({
-    buttonItems: {
-        flexDirection: "row", 
-        alignItems: "center",
-    },
-    container: {
-        width: "17.5%",
-        position: "relative",
-        zIndex: 1000,
-        pointerEvents: "auto",
-    },
-    menu: {
-        height: 75,
-        zIndex: 2000,
-        alignSelf: "flex-start",
-    },
-})
-```
-
-***
-
-## **Navigation**
-| **Action**                     | **Destination**                  |
-|--------------------------------|----------------------------------|
-| Clicking **Friends Button**    | Navigates to **Friends Screen**  |
-| Clicking **Statistics Button** | Navigates to **Stats Screen**    |
-| Clicking **Resolution Button** | Opens a **modal for upgrades**.  |
-| Clicking **Settings Button**   | Navigates to **Settings Screen** |
-
-***
-
-## **Potential Future Improvements**
-* Add **animation effects** when opening the popover.
-* Implement **custom themes** for different UI styles.
-* Improve **modal functionality** for **Resolution Upgrades**.
+---
