@@ -1,119 +1,128 @@
-## **Friends Screen**
-The **Friends Screen** allows users to:
-* View and manage their current friends.
-* Send, accept, decline, or cancel friend requests.
-* View a friend’s **character** and **stats**.
-* Be notified in real-time when new requests are received.
 
-***
+# Friends Screen
 
-## **UI Overview**
-| **Feature**                | **Description**                                             |
-|----------------------------|-------------------------------------------------------------|
-| **View Friends**           | Shows all accepted friends with profile and level.          |
-| **Friend Requests**        | Accept, decline, or cancel requests using a modal.          |
-| **Add Friends**            | Enter a username to send a friend request.                  |
-| **Toast Notifications**    | Real-time alerts for incoming friend requests.              |
-| **View Character Display** | Tap a friend to preview their character and equipped items. |
+The **Friends Screen** serves as the social core of the app. It allows users to manage friend relationships, send/receive friend requests, and view rich character + stat details of their friends.
 
-***
+---
 
-## **UI Components**
-### Friend List
-* Scrollable list of friends.
-* Tapping a friend opens a modal to view their avatar and level.
+## Layout Breakdown
 
-### Request Modal
-* Two tabs:
-    * **Received**: Accept or decline requests.
-    * **Sent**: Cancel sent requests.
+| Section                    | Description                                                        |
+|----------------------------|--------------------------------------------------------------------|
+| **Friends List**           | Scrollable list of accepted friends with profile images and levels |
+| **Request Modal**          | View and handle sent and received friend requests                  |
+| **Friend Details Modal**   | Shows full profile, character render, and task stats               |
+| **Navbar**                 | Contains access to settings and the Add Friend button              |
 
-### Add Friend Modal
-* Input field to search by **username**.
-* Sends a Firestore `friendRequests` document when submitted.
+---
 
-### Toast Notification
-When a new request is received:
-```tsx
-Toast.show({
-  type: 'info',
-  text1: 'New Friend Request',
-  text2: `${username} sent you a friend request!`,
-  onPress: () => {
-    Toast.hide();
-    navigation.navigate('Friends');
-  },
+## Sending Friend Requests
+
+- Users input a friend's username into the modal.
+- A `friendRequests` document is created in Firestore.
+- Duplicate checks prevent spam or self-requests.
+
+```ts
+await addDoc(collection(FIREBASE_DB, "friendRequests"), {
+  senderId: user.uid,
+  receiverId: friendId,
+  status: "pending",
+  timestamp: new Date()
 });
 ```
 
-***
+---
 
-## **Real-Time Firestore Sync**
-The screen uses `onSnapshot` to live-sync:
-* **Friends list**
-* **Incoming requests**
-* **Sent requests**
+## Friend Request Management
 
-These are updated without needing manual refreshes.
+- Friend requests are pulled via real-time Firestore listeners.
+- Received requests can be **accepted** or **declined**.
+- Sent requests can be **canceled**.
 
-***
+```ts
+const receivedQuery = query(collection(FIREBASE_DB, "friendRequests"),
+  where("receiverId", "==", user.uid));
 
-## **Accepting Requests**
-When a user accepts:
-* Both users are added to each other's `Friends` list in Firestore.
-* The request document is deleted.
-```tsx
+const sentQuery = query(collection(FIREBASE_DB, "friendRequests"),
+  where("senderId", "==", user.uid));
+```
+
+---
+
+## Accepting a Request
+
+When a user accepts a request:
+
+1. Their UID is added to each other's `friends` arrays.
+2. The `friendRequests` document is deleted.
+
+```ts
 await updateDoc(userRef, {
-  Friends: [...(userData.Friends || []), senderId]
+  friends: [...(userData.friends || []), senderId]
 });
 ```
 
-***
+---
 
-## **Declining / Canceling**
-* **Decline** (receiver): deletes the request.
-* **Cancel** (sender): removes the sent request.
+## Friend Profiles
 
-Both actions clean up Firestore documents.
+- Tapping a friend opens a detailed modal:
+  - Username + level
+  - Online/offline indicator
+  - Avatar rendered using layered images
+  - Statistics from the `stats` collection
 
-## **Viewing Friend's Character**
-When a friend is selected:
+```ts
+<Text>Total Task Completed: {friendStats.tasksCompleted}</Text>
+<Text>Current Streak: {friendStats.currentStreak}</Text>
+<Text>Total XP Earned: {friendStats.totalXpEarned}</Text>
+```
 
-* A modal appears showing:
-    * Username & level
-    * Character images for:
-        * Body
-        * Shoes
-        * Shirt
-        * Pants
-        * Hat
-        * Accessory
-    * (A placeholder appears if any are missing)
+- Avatar rendering is based on their currently equipped gear and resolution:
+```ts
+getItemUrl(shoesData, friend.equipped.shoes, resolution)
+```
 
-***
+---
 
-## **Smart UX**
-* Prevents:
-    * Adding yourself.
-    * Sending multiple requests to the same user.
+## Friend Removal
 
-* Displays:
-    * Empty state text: `"You have no friends"` when list is empty.
-    * Modal layout adjusts for **dark/light mode**.
+- Users can remove a friend via a button inside the modal.
+- This action updates both user documents to remove the relationship.
 
+```ts
+await updateDoc(userRef, { friends: updatedUserFriends });
+await updateDoc(friendRef, { friends: updatedFriendFriends });
+```
 
-***
+---
 
-## **Navigation Integration**
-* "Back" button returns to Home Screen.
-* **Notification icon** shows friend requests.
-* Navbar includes:
-    * Menu
-    * Add Friend Button
+## Online Status
 
-***
+- The system checks the `online` field and `lastLoginDate` in the `stats` document.
+- Displays "🟢 Online", "Last on X days ago", etc.
 
-## **Potential Future Improvements**
-* Add search/filter to friend list
-* Group friends by XP level
-](https://github.com/TasKingToDo/TasKing/wiki/PressableButton)
+```ts
+if (isOnline) return "🟢 Online";
+if (diffHours < 24) return "Last on X hours ago";
+```
+
+---
+
+## Add Friend Modal
+
+- Launched from the floating "+" button.
+- Includes input validation, duplication prevention, and real-time feedback.
+
+---
+
+## Under-the-Hood Notes
+
+- All data is powered by Firestore collections:
+  - `users`
+  - `friendRequests`
+  - `stats`
+- Friend lists and requests are updated live using `onSnapshot`.
+- Equipped items and appearance use game asset references stored in local JSON (`bodyData`, `hatData`, etc.).
+
+---
