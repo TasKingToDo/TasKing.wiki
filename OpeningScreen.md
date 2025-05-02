@@ -29,7 +29,7 @@ if (!response.user.emailVerified) {
 }
 ```
 
-After successful login, a welcome back message is shown and the screen animates into the Home screen.
+After successful login, a welcome back message is shown and the screen animates into the [Home screen](https://github.com/TasKingToDo/TasKing/wiki/Home-Screen).
 
 ---
 
