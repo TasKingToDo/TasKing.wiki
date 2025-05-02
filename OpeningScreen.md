@@ -6,13 +6,13 @@ The **Opening Screen** is the first screen users see when launching the app. It 
 
 ## Features Overview
 
-| Feature                | Description                                 |
-|------------------------|---------------------------------------------|
-| **Login & Signup**     | Toggle between login and signup modes       |
-| **Email Verification** | Prevents login until email is verified      |
-| **Account Setup**      | New users get initialized Firestore data    |
-| **Animated Entry**     | Fades + scales UI before navigating to Home |
-| **Forgot Password**    | Navigates to password reset screen          |
+| Feature                | Description                                                                                            |
+|------------------------|--------------------------------------------------------------------------------------------------------|
+| **Login & Signup**     | Toggle between login and signup modes                                                                  |
+| **Email Verification** | Prevents login until email is verified                                                                 |
+| **Account Setup**      | New users get initialized Firestore data                                                               |
+| **Animated Entry**     | Fades + scales UI before navigating to Home                                                            |
+| **Forgot Password**    | Navigates to [password reset screen](https://github.com/TasKingToDo/TasKing/wiki/ForgotPasswordScreen) |
 
 ---
 
