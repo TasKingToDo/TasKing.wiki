@@ -35,14 +35,6 @@ const theme = useTheme();
 | `grey`            | `#808080`    | Placeholder and muted UI.           |
 | `accept`          | `#4ecd24`    | Success, confirm buttons.           |
 | `decline`         | `#fc5c65`    | Errors, decline buttons.            |
-| `background`      | `#E7F0F1`    | Global background color.            |
-| `text`            | `#262C29`    | Text color.                         |
-| `inputBackground` | `#ffffff`    | Form input background.              |
-| `inputBorder`     | `#262C29`    | Input field borders.                |
-| `placeholder`     | `#808080`    | Input placeholder text.             |
-| `card`            | `#ffffff`    | Card body background.               |
-| `cardHeader`      | `#C4D7D8`    | Card title area.                    |
-| `cardBorder`      | `#C4D7D8`    | Card outlines.                      |
 
 ***
 
@@ -58,14 +50,6 @@ const theme = useTheme();
 | `grey`            | `#a0a0a0`    | Placeholder and muted UI.           |
 | `accept`          | `#6fdc4f`    | Success, confirm buttons.           |
 | `decline`         | `#ff6b75`    | Errors, decline buttons.            |
-| `background`      | `#1b1f1d`    | Global background color.            |
-| `text`            | `#f0f4f3`    | Text color.                         |
-| `inputBackground` | `#232323`    | Form input background.              |
-| `inputBorder`     | `#f0f4f3`    | Input field borders.                |
-| `placeholder`     | `#a0a0a0`    | Input placeholder text.             |
-| `card`            | `#232323`    | Card body background.               |
-| `cardHeader`      | `#3a4f51`    | Card title area.                    |
-| `cardBorder`      | `#3a4f51`    | Card outlines.                      |
 
 ***
 
