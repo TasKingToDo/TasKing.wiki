@@ -41,7 +41,7 @@ The **Home Screen** contains:
 ### **Shop Screen**
 * Buy cool clothes.
 * Change your skin.
-* **Style** how you **want**.
+
 [Learn More](https://github.com/ZB103/TasKing/wiki/Shop-functionality)
 
 ### **Friends Screen**
