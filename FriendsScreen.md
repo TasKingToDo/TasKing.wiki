@@ -1,4 +1,4 @@
-[## **Friends Screen**
+## **Friends Screen**
 The **Friends Screen** allows users to:
 * View and manage their current friends.
 * Send, accept, decline, or cancel friend requests.
