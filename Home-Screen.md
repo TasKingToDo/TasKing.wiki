@@ -1,11 +1,11 @@
 
-# 🏠 Home Screen
+# Home Screen
 
 The **Home Screen** is the central hub of the app and the first screen users interact with after logging in. It merges task management, in-app navigation, XP progression, collaboration support, and access to the Shop in a single dynamic interface.
 
 ---
 
-## 🧩 UI Layout
+## UI Layout
 
 | Section             | Description                                                                                                                   |
 |---------------------|-------------------------------------------------------------------------------------------------------------------------------|
@@ -16,9 +16,9 @@ The **Home Screen** is the central hub of the app and the first screen users int
 
 ---
 
-## ⚙️ How It Works
+## How It Works
 
-### 🟰 Draggable Middle Bar
+### Draggable Middle Bar
 
 - Controlled using **`react-native-gesture-handler`** and **`react-native-reanimated`**
 - Supports 3 snap points: **Top**, **Middle**, and **Bottom**
@@ -43,7 +43,7 @@ const dragGesture = Gesture.Pan()
 
 ---
 
-## 📋 Task Features
+## Task Features
 
 | Feature                  | Description                                                                                                    |
 |--------------------------|----------------------------------------------------------------------------------------------------------------|
@@ -56,7 +56,7 @@ const dragGesture = Gesture.Pan()
 
 ---
 
-## 🧠 XP & Level Progression
+## XP & Level Progression
 
 Users level up by completing tasks. XP and coin rewards are stored in Firestore and synced in real-time.
 
@@ -77,7 +77,7 @@ const calculateLevel = (xp: number) => {
 
 ---
 
-## 📊 XP Progress Bar
+## XP Progress Bar
 
 Located in the bottom navbar next to the level.
 
@@ -97,7 +97,7 @@ Located in the bottom navbar next to the level.
 
 ---
 
-## 🛒 Shop Screen
+## Shop Screen
 
 > The [`ShopScreen`](https://github.com/TasKingToDo/TasKing/wiki/Shop-functionality) is always rendered behind the Task Sheet
 
@@ -107,7 +107,7 @@ Located in the bottom navbar next to the level.
 
 ---
 
-## 🔔 Notifications
+## Notifications
 
 | Type                 | Description                                                  |
 |----------------------|--------------------------------------------------------------|
@@ -128,7 +128,7 @@ setTimeout(() => {
 
 ---
 
-## 🔗 Navigation Menu (Navbar)
+## Navigation Menu (Navbar)
 
 The Navbar floats at the bottom and adjusts visibility based on sheet drag position.
 
@@ -142,7 +142,7 @@ The Navbar floats at the bottom and adjusts visibility based on sheet drag posit
 
 ---
 
-## 🧪 Additional Technical Notes
+## Additional Technical Notes
 
 - Task list is a `FlatList` powered by real-time Firestore `onSnapshot` listeners.
 - Task completion updates XP, balance, streaks, and task stats.
