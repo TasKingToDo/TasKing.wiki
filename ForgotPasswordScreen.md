@@ -40,12 +40,12 @@ navigation.navigate("Welcome");
 
 ## UI Layout
 
-| Component        | Purpose                            |
-|------------------|------------------------------------|
-| **Logo**         | Visual branding (small logo image) |
-| **TextInput**    | Email entry                        |
-| **Reset Button** | Sends reset email via Firebase     |
-| **Back Link**    | Returns user to Login screen       |
+| Component        | Purpose                                                                                   |
+|------------------|-------------------------------------------------------------------------------------------|
+| **Logo**         | Visual branding (small logo image)                                                        |
+| **TextInput**    | Email entry                                                                               |
+| **Reset Button** | Sends reset email via Firebase                                                            |
+| **Back Link**    | Returns user to [Login screen](https://github.com/TasKingToDo/TasKing/wiki/OpeningScreen) |
 
 ```tsx
 <Pressable onPress={() => navigation.navigate("Welcome")}>
